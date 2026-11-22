@@ -31,6 +31,8 @@
   '';
   # The NVIDIA render node comes first and only offers NVDEC (decode), so Sunshine fell back to x264.
   services.sunshine.settings.adapter_name = "/dev/dri/igpu-render";
+  # hevc_vaapi on the UHD 630 aborts in ffmpeg on the second frame, so only offer H.264.
+  services.sunshine.settings.hevc_mode = 1;
   dotfiles.hyprland.startCommand = lib.getExe (pkgs.writeShellApplication {
     name = "start-hyprland-gpu";
     text = ''
