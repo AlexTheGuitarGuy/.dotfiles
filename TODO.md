@@ -12,6 +12,13 @@ Personal open tasks. Work tasks live in the work repo.
       `FL Studio and plugin data`, `muzica mea\Samples`).
 - [ ] Samsung T7: delete `Misc\Old PC\old-windows-configs` or rotate what is in it (`.aws`, `.azure`,
       `.1password`, `.docker` from the old PC).
+- [ ] Delete the old WSL disks in `C:\my_files\code\other-systems\WSL` (85 GB: `ext4.vhdx` last used 2025-01,
+      `Debian.tar` 2024-09, `NixOS\ext4.vhdx` 2024-11, `nixos-wsl.tar.gz`). Everything only they held is saved in
+      `~/Documents/archive/wsl-rescue-2026-11-23.tar.zst` on Linux (checked 2026-11-23: 29 repos with 15 stash
+      lists, uncommitted changes, unpushed branches `193-test` and `test`, old dotfiles, SSH keys, `.ssh/config`,
+      shell histories). Left out on purpose: `node_modules`, tool caches, DFS dev DB data, OSRM map data, installers.
+      First run `wsl --list --verbose` and `wsl --unregister <name>` for any distro still registered, then delete
+      the folder.
 - [ ] Kensington SlimBlade Pro firmware V4.49 (fixes unstable cursor, Windows only): trackball switch to OFF
       (centre), connect with the USB-C cable, run
       https://www.kensington.com/siteassets/product-support/kensington-slimblad-support-page/kensington-slimblade-pro-v4.49_1678403906.exe,
