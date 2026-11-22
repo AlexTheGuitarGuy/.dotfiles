@@ -34,7 +34,8 @@ Personal open tasks. Work tasks live in the work repo.
       encoded on the iGPU (VA-API). The external monitor is not needed (it would need NVENC:
       `pkgs.sunshine.override {cudaSupport = true;}`, a local build, plus `adapter_name` on the NVIDIA node).
       2026-11-22 on the laptop screen alone: the phone streams once H.264 is used; hevc_vaapi crashed Sunshine
-      on the second frame, so the config now sets `hevc_mode = 1`. Left: the TV steps above.
+      on the second frame, so the config now sets `hevc_mode = 1`. Left: the TV steps above. TV is a UE43TU7170
+      (2020 TU series, firmware T-KTSU2DEUC, Tizen 5.5), so Moonlight fits.
 - [ ] Decide whether to switch opencode to Pi.
 - [ ] Try `pass` (the standard Unix password manager, gpg-encrypted files in a git repo) instead of Proton Pass
       (from the old Trello board).
