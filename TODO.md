@@ -23,6 +23,19 @@ Personal open tasks. Work tasks live in the work repo.
       on the reorganized drive.
 - [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
       at hand (2026-11-20); continue once it is connected. Alternative: a cloud repo (offsite, works without it).
+      Do the Windows T7 tasks first, so the Windows data is in its final place. Measured 2026-11-23, about
+      65-75 GB before compression:
+      - Linux, about 30 GB: `~` without `t7-backup-*`, `t7-cleanup`, `.cache`, `.npm`, `.local/share/pnpm`,
+        `.local/share/Steam`, `.minikube`, Trash, and `node_modules`, `dist`, `.nx`, `coverage` under `projects`.
+        Keep `.git` and `.excluded/`. Five repos have no remote (`univer/asociatie-app`, `go/http_postgres_server`,
+        `minecraft_mods/skinwalker`, `monorepo/ang2.0`, `python/deepsek-test`).
+      - Windows, about 40 GB, from Linux via a read-only mount of `/dev/sda2` (ntfs3): `Users\Alex` without
+        `AppData\Local`; `my_files` with `music\projects`, `samples`, `libraries`, `music\learn\songs` and `unmixed`
+        (own Transcribe files), `games\saves`, `games\ludusavi-backup`, `gamedev`, `images`, `books and docs`, `art`,
+        `anki`, `hlam` (a dump of the old D: drive with bookmarks and unsaved notes).
+      - Left out: WSL (`code\other-systems\WSL`, 85 GB, last used 2025-01: caches, OSRM map data and projects that
+        all exist in `~/projects`), the guitar and sound design courses (20 GB), the Addictive Drums 2 installer
+        (16 GB, unless it cannot be downloaded again), game installs, `OS-isos`, `programs`.
 - [ ] Decide whether to switch opencode to Pi.
 - [ ] Try `pass` (the standard Unix password manager, gpg-encrypted files in a git repo) instead of Proton Pass
       (from the old Trello board).
