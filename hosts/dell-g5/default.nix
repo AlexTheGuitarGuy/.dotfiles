@@ -33,8 +33,8 @@
   services.sunshine.settings.adapter_name = "/dev/dri/igpu-render";
   # hevc_vaapi on the UHD 630 aborts in ffmpeg on the second frame, so only offer H.264.
   services.sunshine.settings.hevc_mode = 1;
-  # The iGPU encodes H.264 at a fixed QP and ignores Moonlight's bitrate; the default 28 is blurry, and 18 dropped audio over Wi-Fi.
-  services.sunshine.settings.qp = 22;
+  # The iGPU encodes H.264 at a fixed QP and ignores Moonlight's bitrate; the default 28 is blurry, and 18 or 22 dropped audio over Wi-Fi.
+  services.sunshine.settings.qp = 25;
   dotfiles.hyprland.startCommand = lib.getExe (pkgs.writeShellApplication {
     name = "start-hyprland-gpu";
     text = ''
