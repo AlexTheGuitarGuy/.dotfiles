@@ -23,19 +23,6 @@ Personal open tasks. Work tasks live in the work repo.
       on the reorganized drive.
 - [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
       at hand (2026-11-20); continue once it is connected. Alternative: a cloud repo (offsite, works without it).
-- [ ] Sunshine and Moonlight to mirror the PC screen on the Samsung TV (PC on Wi-Fi, TV on Ethernet). At home:
-      find the TV model and Tizen version (Settings, Support, About This TV). Moonlight for Tizen needs Tizen 5.5+
-      (about 2020+ models) and a sideload in Developer Mode (Samsung-Jellyfin-Installer, Moonlight.wgt). Tizen
-      has no Tailscale, so Sunshine's ports are open in the firewall (gaming module) and Sunshine starts only by
-      hand. Steps: `systemctl --user start sunshine`, set the web UI login at https://localhost:47990, install
-      Moonlight with Apps2Samsung, add the PC by its home IP, enter the PIN in the web UI, stream "Desktop".
-      Older TV: a Google TV stick or HDMI. Test 2026-11-20 with the external monitor (Hyprland renders on the
-      NVIDIA dGPU then): black screen, "[wayland] Frame capture failed", since frames from the dGPU cannot be
-      encoded on the iGPU (VA-API). The external monitor is not needed (it would need NVENC:
-      `pkgs.sunshine.override {cudaSupport = true;}`, a local build, plus `adapter_name` on the NVIDIA node).
-      2026-11-22 on the laptop screen alone: the phone streams once H.264 is used; hevc_vaapi crashed Sunshine
-      on the second frame, so the config now sets `hevc_mode = 1`. Left: the TV steps above. TV is a UE43TU7170
-      (2020 TU series, firmware T-KTSU2DEUC, Tizen 5.5), so Moonlight fits.
 - [ ] Decide whether to switch opencode to Pi.
 - [ ] Try `pass` (the standard Unix password manager, gpg-encrypted files in a git repo) instead of Proton Pass
       (from the old Trello board).
