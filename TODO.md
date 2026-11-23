@@ -4,8 +4,10 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Samsung T7: move music production data into the DAW locations (`Music - song ideas\Ableton User Library`,
-      `FL Studio and plugin data`, `muzica mea\Samples`).
+- [ ] Samsung T7: decide on `Music - song ideas\FL Studio and plugin data` (60 MB). Checked 2026-11-23: nothing in it
+      belongs in FL Studio 2026. `Image-Line\Data` is FL 12 factory content from 2017 (presets and old plugin DLLs);
+      the rest is Addictive Drums 2 logs and scratch settings and Native Instruments and XLN installer leftovers.
+      Delete it, or keep it on the T7. The Ableton presets and `muzica mea\Samples` were moved on 2026-11-23.
 - [ ] Samsung T7: delete `Misc\Old PC\old-windows-configs` or rotate what is in it (`.aws`, `.azure`,
       `.1password`, `.docker` from the old PC).
 - [ ] Kensington SlimBlade Pro firmware V4.49 (fixes unstable cursor, Windows only): trackball switch to OFF
@@ -21,7 +23,8 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
       `C:\my_files\games\saves\old-pc` and `C:\my_files\games\emulators` on 2026-11-23 (every file checked by
-      SHA-256 before deleting), so count them as present.
+      SHA-256 before deleting), so count them as present. The same holds for `Music - song ideas\Ableton User Library`
+      (now in `Documents\Ableton\User Library`) and `muzica mea\Samples` (now in `C:\my_files\music\samples`).
 - [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
       at hand (2026-11-20); continue once it is connected. Alternative: a cloud repo (offsite, works without it).
       Do the Windows T7 tasks first, so the Windows data is in its final place. Measured 2026-11-23, about
