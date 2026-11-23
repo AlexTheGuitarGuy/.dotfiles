@@ -64,3 +64,19 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Phone
 
+Pixel 8 Pro:
+
+- [ ] Delete unneeded photos and videos. Check first which ones only exist on the phone (Google Photos backup on
+      or off) so nothing is lost.
+- [ ] Show Apple emoji system-wide. Stock Android without root cannot swap the system emoji font; the usual way is
+      root (Magisk) plus an emoji font module. Unknown: whether the phone is rooted, and whether a no-root option
+      (a launcher or keyboard that renders its own emoji) is enough.
+- [ ] Bottom search bar on the home screen should search with DuckDuckGo in IronFox; today it only works with a
+      Chromium browser. The Pixel Launcher bar is tied to the Google app, so the likely fixes are a search widget
+      from IronFox or DuckDuckGo in its place, or another launcher. Unknown: which bar exactly (Pixel Launcher or a
+      widget).
+
+Old Samsung phone:
+
+- [ ] Install an open source Android (LineageOS or another custom ROM). Unknown: the model, so which ROMs support
+      it; check its codename on the LineageOS and XDA device lists first.
