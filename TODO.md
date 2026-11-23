@@ -4,10 +4,6 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Delete the old `ludusavi-backup` folder on Google Drive once restic runs. Ludusavi backs up locally only
-      since 2026-11-23 (Google Drive remote removed, all 48 games backed up to `C:\my_files\games\ludusavi-backup`,
-      8.3 GB); restic carries that folder offsite (Linux item).
-
 ## Linux
 
 - [ ] Decide the backup layout before setting up restic (raised 2026-11-23 on Windows). Idea: the T7 (931 GB, 629 GB
@@ -20,7 +16,9 @@ Personal open tasks. Work tasks live in the work repo.
       anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
       online. First list the largest folders (https://drive.google.com/drive/quota, sorted by size, or rclone with the
       `ludusavi-1789487517` remote in the Windows `rclone.conf`) and check the bin, which still counts. Copy, verify,
-      then delete on Drive. Includes the old `ludusavi-backup` folder (see the Windows item). Unknown: which Google
+      then delete on Drive. The old `ludusavi-backup` folder on Drive can simply be
+      deleted, but only once restic runs: Ludusavi backs up locally only since 2026-11-23 (Drive remote removed, all
+      48 games in `C:\my_files\games\ludusavi-backup`, 8.3 GB), and restic carries that folder offsite. Unknown: which Google
       account it is (a Drive search through the connector found no files) and what is on it.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive, and only after the T7-only data has another copy (see the backup layout item);
@@ -66,4 +64,3 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Phone
 
-- [ ] IronFox uBlock filters: push from desktop LibreWolf to the cloud, pull on IronFox (may already be done).
