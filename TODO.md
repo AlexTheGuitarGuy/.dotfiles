@@ -10,9 +10,6 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Linux
 
-- [ ] Check that `~/.ssh` holds the GitHub key titled "WSL" (personal account, added 2024-03, last used
-      2026-11-17). Its only other copy was on the old WSL disk, deleted 2026-11-23. If it is missing, create a new
-      key, add it to GitHub and remove the "WSL" entry.
 - [ ] Decide the backup layout before setting up restic (raised 2026-11-23 on Windows). Idea: the T7 (931 GB, 629 GB
       free, exFAT, restic works on it) holds one restic repo for Windows and Linux (dedup, versions, encryption).
       Problem: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and
