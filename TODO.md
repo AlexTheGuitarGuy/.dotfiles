@@ -7,10 +7,6 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Delete the old `ludusavi-backup` folder on Google Drive once restic runs. Ludusavi backs up locally only
       since 2026-11-23 (Google Drive remote removed, all 48 games backed up to `C:\my_files\games\ludusavi-backup`,
       8.3 GB); restic carries that folder offsite (Linux item).
-- [ ] Kensington SlimBlade Pro firmware V4.49 (fixes unstable cursor, Windows only): trackball switch to OFF
-      (centre), connect with the USB-C cable, run
-      https://www.kensington.com/siteassets/product-support/kensington-slimblad-support-page/kensington-slimblade-pro-v4.49_1678403906.exe,
-      click Update, wait for "Success" (up to 5 min, do not unplug).
 
 ## Linux
 
