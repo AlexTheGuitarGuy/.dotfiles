@@ -68,7 +68,7 @@ Start LibreWolf, open the menu, choose Sign in and use the Mozilla account (pass
 - Updates: LibreWolf does not update itself on Windows. Run `winget upgrade LibreWolf.LibreWolf` now and then, or install LibreWolf WinUpdater.
 - Tab shortcuts: Ctrl+1 to 9 already switch tabs on Windows.
 - Sidebery sidebar: Alt+Q instead of Ctrl+E. On Windows Ctrl+E is the browser's own web search key and wins over add-on shortcuts. Sidebery's Windows default F1 is taken by Windows, and Alt+E and Alt+Shift+E open the Edit menu. Set it in `about:addons`, gear, Manage Extension Shortcuts.
-- Add-on sync brings only some add-ons. Install the missing ones from addons.mozilla.org, and remove Vicinae and BroTab, which only work on Linux.
+- Add-on sync brings only some add-ons. Install the missing ones from addons.mozilla.org. Leave Vicinae and BroTab installed although they only work on Linux: add-on sync carries removals and disabling to the other devices.
 - Ctrl+Alt+D (duplicate tab): Windows treats Ctrl+Alt as AltGr. If the keyboard layout uses AltGr+D for a character, use Tridactyl's `yd` instead.
 - Fonts: the Liberation font settings do nothing on Windows; it keeps its normal fonts. If words look widely spaced, the fingerprint protection font bug also hits Windows and needs a Windows font in the overrides.
 
