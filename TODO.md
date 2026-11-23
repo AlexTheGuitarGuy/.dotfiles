@@ -17,25 +17,32 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Check that `~/.ssh` holds the GitHub key titled "WSL" (personal account, added 2024-03, last used
       2026-11-17). Its only other copy was on the old WSL disk, deleted 2026-11-23. If it is missing, create a new
       key, add it to GitHub and remove the "WSL" entry.
+- [ ] Decide the backup layout before setting up restic (raised 2026-11-23 on Windows). Idea: the T7 (931 GB, 629 GB
+      free, exFAT, restic works on it) holds one restic repo for Windows and Linux (dedup, versions, encryption).
+      Problem: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and
+      the rest), which is an original, not a backup, and a T7 repo shares the disk with it. So the T7 itself needs a
+      second copy elsewhere, at least its unique part: keep `~/t7-backup-*` (or a restic copy of it) on the Linux
+      disk, the old 970 EVO, or a cloud repo. Everything is in one place today; only a cloud repo would be offsite.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
-      on the reorganized drive. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
+      on the reorganized drive, and only after the T7-only data has another copy (see the backup layout item);
+      today this is that copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
       `C:\my_files\games\saves\old-pc` and `C:\my_files\games\emulators` on 2026-11-23 (every file checked by
       SHA-256 before deleting), so count them as present. The same holds for `Music - song ideas\Ableton User Library`
       (now in `Documents\Ableton\User Library`) and `muzica mea\Samples` (now in `C:\my_files\music\samples`).
       `Music - song ideas\FL Studio and plugin data` was deleted on purpose (FL 12 factory content and installer
       leftovers, nothing of the user's), and so was `Misc\Old PC\old-windows-configs` (caches, logs, no stored
       credentials).
-- [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
-      at hand (2026-11-20); continue once it is connected. Alternative: a cloud repo (offsite, works without it).
-      Do the Windows T7 tasks first, so the Windows data is in its final place. Measured 2026-11-23, about
-      65-75 GB before compression:
+- [ ] Backups with restic, target per the backup layout item: the T7, the old Kubuntu 970 EVO (wipes that disk; not
+      in the laptop and not at hand on 2026-11-20) or a cloud repo. The Windows T7 tasks are done (2026-11-23), so
+      the Windows data is in its final place. Measured 2026-11-23, about 65-75 GB before compression, plus about
+      9 GB for `my_files\games\emulators` (ROMs and ISOs now only on C:):
       - Linux, about 30 GB: `~` without `t7-backup-*`, `t7-cleanup`, `.cache`, `.npm`, `.local/share/pnpm`,
         `.local/share/Steam`, `.minikube`, Trash, and `node_modules`, `dist`, `.nx`, `coverage` under `projects`.
         Keep `.git` and `.excluded/`. Five repos have no remote (`univer/asociatie-app`, `go/http_postgres_server`,
         `minecraft_mods/skinwalker`, `monorepo/ang2.0`, `python/deepsek-test`).
       - Windows, about 40 GB, from Linux via a read-only mount of `/dev/sda2` (ntfs3): `Users\Alex` without
         `AppData\Local`; `my_files` with `music\projects`, `samples`, `libraries`, `music\learn\songs` and `unmixed`
-        (own Transcribe files), `games\saves`, `games\ludusavi-backup`, `gamedev`, `images`, `books and docs`, `art`,
+        (own Transcribe files), `games\saves`, `games\ludusavi-backup`, `games\emulators`, `gamedev`, `images`, `books and docs`, `art`,
         `anki`, `hlam` (a dump of the old D: drive with bookmarks and unsaved notes).
       - Left out: the guitar and sound design courses (20 GB), the Addictive Drums 2 installer
         (16 GB, unless it cannot be downloaded again), game installs, `OS-isos`, `programs`.
