@@ -19,6 +19,12 @@ Personal open tasks. Work tasks live in the work repo.
       the rest), which is an original, not a backup, and a T7 repo shares the disk with it. So the T7 itself needs a
       second copy elsewhere, at least its unique part: keep `~/t7-backup-*` (or a restic copy of it) on the Linux
       disk, the old 970 EVO, or a cloud repo. Everything is in one place today; only a cloud repo would be offsite.
+- [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
+      anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
+      online. First list the largest folders (https://drive.google.com/drive/quota, sorted by size, or rclone with the
+      `ludusavi-1789487517` remote in the Windows `rclone.conf`) and check the bin, which still counts. Copy, verify,
+      then delete on Drive. Includes the old `ludusavi-backup` folder (see the Windows item). Unknown: which Google
+      account it is (a Drive search through the connector found no files) and what is on it.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive, and only after the T7-only data has another copy (see the backup layout item);
       today this is that copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
