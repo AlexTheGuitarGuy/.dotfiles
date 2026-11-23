@@ -12,18 +12,6 @@ Personal open tasks. Work tasks live in the work repo.
       `FL Studio and plugin data`, `muzica mea\Samples`).
 - [ ] Samsung T7: delete `Misc\Old PC\old-windows-configs` or rotate what is in it (`.aws`, `.azure`,
       `.1password`, `.docker` from the old PC).
-- [ ] Delete the old WSL disks in `C:\my_files\code\other-systems\WSL` (85 GB: `ext4.vhdx` last used 2025-01,
-      `Debian.tar` 2024-09, `NixOS\ext4.vhdx` 2024-11, `nixos-wsl.tar.gz`). Everything only they held is saved in
-      `~/Documents/archive/wsl-rescue-2026-11-23.tar.zst` on Linux (checked 2026-11-23: 29 repos with 15 stash
-      lists, uncommitted changes, unpushed branches `193-test` and `test`, old dotfiles, SSH keys, `.ssh/config`,
-      shell histories). Left out on purpose: `node_modules`, tool caches, DFS dev DB data, OSRM map data, installers.
-      Checked on Windows 2026-11-23: no distro uses the folder (only `docker-desktop`, stored in AppData), so no
-      `wsl --unregister` is needed. `Debian.tar` holds real data (`~/projects/nest/DFS/*` and `monorepo/eldwise`
-      repos, `.dotfiles`, `ssh-keys`, `.ssh`, `.aws`, `.azure`, shell histories); `nixos-wsl.tar.gz` is only the
-      stock NixOS-WSL image. Before deleting, prove on Linux that the archive covers all four files: mount
-      `/dev/sda2` read-only, open each `ext4.vhdx` read-only (`qemu-nbd -r`, then `mount -o ro,noload`), and for
-      every repo and home file in them and in `Debian.tar` check that it is in the archive or already pushed. Then
-      delete the folder (from Linux with a read-write mount, or on the next Windows boot).
 - [ ] Kensington SlimBlade Pro firmware V4.49 (fixes unstable cursor, Windows only): trackball switch to OFF
       (centre), connect with the USB-C cable, run
       https://www.kensington.com/siteassets/product-support/kensington-slimblad-support-page/kensington-slimblade-pro-v4.49_1678403906.exe,
@@ -31,6 +19,9 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Linux
 
+- [ ] Check that `~/.ssh` holds the GitHub key titled "WSL" (personal account, added 2024-03, last used
+      2026-11-17). Its only other copy was on the old WSL disk, deleted 2026-11-23. If it is missing, create a new
+      key, add it to GitHub and remove the "WSL" entry.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive.
 - [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
