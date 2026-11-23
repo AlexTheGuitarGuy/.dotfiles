@@ -4,8 +4,6 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Samsung T7: move game saves into Windows and hook them into Ludusavi (`Games\Saves\<game>`, emulators
-      in `Games\Emulators`: BizHawk, PCSX2, PSP). List what else of the Windows setup should take part.
 - [ ] Samsung T7: move music production data into the DAW locations (`Music - song ideas\Ableton User Library`,
       `FL Studio and plugin data`, `muzica mea\Samples`).
 - [ ] Samsung T7: delete `Misc\Old PC\old-windows-configs` or rotate what is in it (`.aws`, `.azure`,
@@ -21,7 +19,9 @@ Personal open tasks. Work tasks live in the work repo.
       2026-11-17). Its only other copy was on the old WSL disk, deleted 2026-11-23. If it is missing, create a new
       key, add it to GitHub and remove the "WSL" entry.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
-      on the reorganized drive.
+      on the reorganized drive. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
+      `C:\my_files\games\saves\old-pc` and `C:\my_files\games\emulators` on 2026-11-23 (every file checked by
+      SHA-256 before deleting), so count them as present.
 - [ ] Backups with restic onto the old Kubuntu 970 EVO (wipes that disk). The disk is not in the laptop and not
       at hand (2026-11-20); continue once it is connected. Alternative: a cloud repo (offsite, works without it).
       Do the Windows T7 tasks first, so the Windows data is in its final place. Measured 2026-11-23, about
@@ -34,8 +34,7 @@ Personal open tasks. Work tasks live in the work repo.
         `AppData\Local`; `my_files` with `music\projects`, `samples`, `libraries`, `music\learn\songs` and `unmixed`
         (own Transcribe files), `games\saves`, `games\ludusavi-backup`, `gamedev`, `images`, `books and docs`, `art`,
         `anki`, `hlam` (a dump of the old D: drive with bookmarks and unsaved notes).
-      - Left out: WSL (`code\other-systems\WSL`, 85 GB, last used 2025-01: caches, OSRM map data and projects that
-        all exist in `~/projects`), the guitar and sound design courses (20 GB), the Addictive Drums 2 installer
+      - Left out: the guitar and sound design courses (20 GB), the Addictive Drums 2 installer
         (16 GB, unless it cannot be downloaded again), game installs, `OS-isos`, `programs`.
 - [ ] Decide whether to switch opencode to Pi.
 - [ ] Try `pass` (the standard Unix password manager, gpg-encrypted files in a git repo) instead of Proton Pass
