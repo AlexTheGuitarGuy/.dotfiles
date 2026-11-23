@@ -49,7 +49,7 @@ Start LibreWolf, open the menu, choose Sign in and use the Mozilla account (pass
 ### 5. Install what sync can't
 
 1. No new tab Tridactyl: open https://tridactyl.cmcaine.co.uk/betas/nonewtab/tridactyl_no_new_tab_beta-latest.xpi and click Add. If sync also installed the regular Tridactyl, remove that one in `about:addons`. Then open Tridactyl in `about:addons` and set Allow automatic updates to Off: the beta updates from the author's server instead of addons.mozilla.org, and with the helper below it can run commands on the machine. To update, read the changes on the Tridactyl GitHub first, then install the new `.xpi` from the link above.
-2. Tridactyl helper: type `:nativeinstall`, run the PowerShell command it shows, then check with `:native` and load the config with `:source`. If `:native` reports it missing, LibreWolf on Windows may look in its own registry location instead of Firefox's.
+2. Tridactyl helper: type `:nativeinstall`, run the PowerShell command it shows, then check with `:native` and load the config with `:source`. LibreWolf on Windows finds the helper through Firefox's registry key, so nothing else is needed. The command uses `%TEMP%`, so run it from cmd or the Run dialog, not from PowerShell.
 
 ### 6. Per-extension settings
 
@@ -67,6 +67,8 @@ Start LibreWolf, open the menu, choose Sign in and use the Mozilla account (pass
 - Default browser: Settings, Apps, Default apps, LibreWolf, Set default.
 - Updates: LibreWolf does not update itself on Windows. Run `winget upgrade LibreWolf.LibreWolf` now and then, or install LibreWolf WinUpdater.
 - Tab shortcuts: Ctrl+1 to 9 already switch tabs on Windows.
+- Sidebery sidebar: Alt+Q instead of Ctrl+E. On Windows Ctrl+E is the browser's own web search key and wins over add-on shortcuts. Sidebery's Windows default F1 is taken by Windows, and Alt+E and Alt+Shift+E open the Edit menu. Set it in `about:addons`, gear, Manage Extension Shortcuts.
+- Add-on sync brings only some add-ons. Install the missing ones from addons.mozilla.org, and remove Vicinae and BroTab, which only work on Linux.
 - Ctrl+Alt+D (duplicate tab): Windows treats Ctrl+Alt as AltGr. If the keyboard layout uses AltGr+D for a character, use Tridactyl's `yd` instead.
 - Fonts: the Liberation font settings do nothing on Windows; it keeps its normal fonts. If words look widely spaced, the fingerprint protection font bug also hits Windows and needs a Windows font in the overrides.
 
