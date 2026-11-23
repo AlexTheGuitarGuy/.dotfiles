@@ -4,8 +4,22 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
+- [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
+      suggestions, telemetry where it can be turned off). Unknown: which PowerToys modules are wanted and which
+      debloat tool, if any (decide when starting).
+
 ## Linux
 
+- [ ] Move every account that supports it to passkeys (stored in Proton Pass). Start with
+      the important ones (mail, GitHub, Google, bank), keep the password plus 2FA where passkeys are not offered.
+- [ ] Fix the undervolt with PowerMonkey (UEFI undervolting driver for Intel, runs before any OS). It worked until
+      Windows was reinstalled and broke after that. Likely cause: the reinstall rewrote the UEFI boot order or the
+      ESP entries, so PowerMonkey is no longer started. Check the boot entries (`efibootmgr -v`) and whether its
+      `.efi` is still on the ESP; systemd-boot can also chain it. Unknown: where the old PowerMonkey build and its
+      config are, and the offsets that were stable.
+- [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
+      every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
+      Unknown: which Proton plan, and whether a custom domain is wanted.
 - [ ] Decide the backup layout before setting up restic (raised 2026-11-23 on Windows). Idea: the T7 (931 GB, 629 GB
       free, exFAT, restic works on it) holds one restic repo for Windows and Linux (dedup, versions, encryption).
       Problem: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and
