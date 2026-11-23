@@ -4,11 +4,9 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Run the first Ludusavi backup with the four custom games added 2026-11-23 ("Game saves folder", "Emulator
-      saves: BizHawk", "PCSX2", "PSP"; about 6.7 GB, a preview found them all). Backups stay local in
-      `C:\my_files\games\ludusavi-backup`; the Google Drive remote was removed on 2026-11-23, restic carries them
-      offsite instead (Linux item). Old configs: `%APPDATA%\ludusavi\config.yaml.bak-2026-11-23*`. The old
-      `ludusavi-backup` folder on Google Drive is still there; delete it once restic runs.
+- [ ] Delete the old `ludusavi-backup` folder on Google Drive once restic runs. Ludusavi backs up locally only
+      since 2026-11-23 (Google Drive remote removed, all 48 games backed up to `C:\my_files\games\ludusavi-backup`,
+      8.3 GB); restic carries that folder offsite (Linux item).
 - [ ] Kensington SlimBlade Pro firmware V4.49 (fixes unstable cursor, Windows only): trackball switch to OFF
       (centre), connect with the USB-C cable, run
       https://www.kensington.com/siteassets/product-support/kensington-slimblad-support-page/kensington-slimblade-pro-v4.49_1678403906.exe,
