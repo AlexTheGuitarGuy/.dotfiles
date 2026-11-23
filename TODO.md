@@ -80,3 +80,13 @@ Old Samsung phone:
 
 - [ ] Install an open source Android (LineageOS or another custom ROM). Unknown: the model, so which ROMs support
       it; check its codename on the LineageOS and XDA device lists first.
+
+## Anki
+
+- [ ] Create Anki decks with AI help: first ask for the best strategy, card format and review flow for learning
+      foreign languages (focus on Dutch), then build the decks:
+      - Dutch.
+      - English, from the words bookmarked in the dictionary app on the Pixel.
+      - Romanian, from the words bookmarked in the dictionary app on the Pixel.
+      Unknown: which dictionary apps they are and whether they can export their bookmarks (otherwise screenshots or
+      a manual list). Old Anki data lives in `C:\my_files\anki` on Windows.
