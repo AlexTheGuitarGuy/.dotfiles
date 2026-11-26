@@ -33,9 +33,10 @@ It copies:
 
 - `librewolf.overrides.cfg` to `%USERPROFILE%\.librewolf\` (stay logged in, sync on, session restore, title bar, fonts, cookie banners, faster loading)
 - `tridactylrc` and the Catppuccin theme to `%USERPROFILE%\.config\tridactyl\`
-- the CSS (hidden tab bar, `about:` pages, Sidebery styling) into every profile's `chrome` folder
+- the CSS (hidden tab bar, `about:` pages, Sidebery styling) into every profile's `chrome` folder, with the mauve accent swapped for blue as on Linux
+- a `user.js` into every profile that exempts `google.com` from fingerprinting protection, as on Linux
 
-It should print "copied chrome to ...". The script copies instead of linking, so after a dotfiles change run `git pull` and the script again.
+It should print "copied chrome and user.js to ...". The script copies instead of linking, so after a dotfiles change run `git pull` and the script again.
 
 ### 4. Sign in to sync
 
@@ -76,7 +77,7 @@ Start LibreWolf, open the menu, choose Sign in and use the Mozilla account (pass
 
 Restart LibreWolf once (Ctrl+Q, then start it) and check:
 
-- Sidebery styling with the purple outline
+- Sidebery styling with the blue outline
 - new tabs show the normal LibreWolf page
 - Tridactyl's `:` command line uses the Catppuccin colors
 - tabs come back after a restart
