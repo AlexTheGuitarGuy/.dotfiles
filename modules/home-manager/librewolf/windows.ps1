@@ -16,7 +16,10 @@ function Copy-Recolored($from, $to) {
 $userJs = 'user_pref("privacy.fingerprintingProtection.granularOverrides", ''[{"firstPartyDomain":"google.com","overrides":"-AllTargets"}]'');'
 
 New-Item -ItemType Directory -Force -Path $lw, $tri, $triThemes | Out-Null
-Copy-Item (Join-Path $src "librewolf.overrides.cfg") $lw -Force
+# The Liberation fonts in the overrides are a Linux fix and are not installed on Windows, so sites
+# end up in a fallback font. Reset those prefs to the Windows defaults instead.
+$cfg = (Get-Content (Join-Path $src "librewolf.overrides.cfg")) -replace '^pref\("(font\.[^"]+)",.*$', 'clearPref("$1");'
+[IO.File]::WriteAllText((Join-Path $lw "librewolf.overrides.cfg"), (($cfg -join "`n") + "`n"), $utf8)
 Copy-Item (Join-Path $src "tridactylrc") $tri -Force
 Copy-Recolored "tridactyl.css" (Join-Path $triThemes "catppuccin.css")
 

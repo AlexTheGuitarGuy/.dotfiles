@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File $HOME\.dotfiles\modules\home-manager\li
 
 It copies:
 
-- `librewolf.overrides.cfg` to `%USERPROFILE%\.librewolf\` (stay logged in, sync on, session restore, title bar, fonts, cookie banners, faster loading)
+- `librewolf.overrides.cfg` to `%USERPROFILE%\.librewolf\` (stay logged in, sync on, session restore, title bar, cookie banners, faster loading), with the Linux font prefs turned into resets so sites keep the Windows default fonts
 - `tridactylrc` and the Catppuccin theme to `%USERPROFILE%\.config\tridactyl\`
 - the CSS (hidden tab bar, `about:` pages, Sidebery styling) into every profile's `chrome` folder, with the mauve accent swapped for blue as on Linux
 - a `user.js` into every profile that exempts `google.com` from fingerprinting protection, as on Linux
@@ -71,7 +71,7 @@ Start LibreWolf, open the menu, choose Sign in and use the Mozilla account (pass
 - Sidebery sidebar: Alt+Q instead of Ctrl+E. On Windows Ctrl+E is the browser's own web search key and wins over add-on shortcuts. Sidebery's Windows default F1 is taken by Windows, and Alt+E and Alt+Shift+E open the Edit menu. Set it in `about:addons`, gear, Manage Extension Shortcuts.
 - Add-on sync brings only some add-ons. Install the missing ones from addons.mozilla.org. Leave Vicinae and BroTab installed although they only work on Linux: add-on sync carries removals and disabling to the other devices.
 - Ctrl+Alt+D (duplicate tab): Windows treats Ctrl+Alt as AltGr. If the keyboard layout uses AltGr+D for a character, use Tridactyl's `yd` instead.
-- Fonts: the Liberation font settings do nothing on Windows; it keeps its normal fonts. If words look widely spaced, the fingerprint protection font bug also hits Windows and needs a Windows font in the overrides.
+- Fonts: the script resets the Linux-only Liberation font settings, so sites use the normal Windows fonts. The browser UI keeps JetBrains Mono from `userChrome.css`.
 
 ### 8. Check
 
