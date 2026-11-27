@@ -7,6 +7,12 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
       suggestions, telemetry where it can be turned off). Unknown: which PowerToys modules are wanted and which
       debloat tool, if any (decide when starting).
+- [ ] Earphones (Nothing Ear (a)) do not connect on Windows again (2026-11-26), although the pairing still
+      shows. Likely they were paired again on Linux after the 2026-11-12 key sync, so Windows holds an old key.
+      Try: case in and out, then Connect in Settings, Bluetooth. If that fails, pair on Windows only, boot Linux,
+      run `sudo bt-sync-windows-key` (do not pair on Linux), then boot Windows and check they connect without
+      pairing. If Windows still needs pairing, `modules/nixos/laptop/bt-sync-windows-key.sh` may need to copy
+      the LE keys too (it copies only the classic link key).
 
 ## Linux
 
