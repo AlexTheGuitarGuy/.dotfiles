@@ -16,6 +16,9 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Linux
 
+- [ ] LibreWolf roadarium exemptions (fingerprinting and Tridactyl blacklist) were committed on Windows and never
+      built on Linux. In the work flake run `nix flake update dotfiles`, build `.#dell-g5`, commit `flake.lock`, then
+      switch and check that keys typed in app.roadarium.com reach the site.
 - [ ] Move every account that supports it to passkeys (stored in Proton Pass). Start with
       the important ones (mail, GitHub, Google, bank), keep the password plus 2FA where passkeys are not offered.
 - [ ] Fix the undervolt with PowerMonkey (UEFI undervolting driver for Intel, runs before any OS). It worked until
