@@ -66,7 +66,7 @@ in {
       };
     };
 
-    dotfiles.librewolf.fingerprintingExemptions = ["google.com"];
+    dotfiles.librewolf.fingerprintingExemptions = ["google.com" "roadarium.com"];
 
     mozilla.firefoxNativeMessagingHosts = [pkgs.tridactyl-native onePasswordHost brotabHost];
 

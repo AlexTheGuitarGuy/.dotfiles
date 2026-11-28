@@ -13,7 +13,7 @@ function Copy-Recolored($from, $to) {
 }
 
 # Same as dotfiles.librewolf.fingerprintingExemptions on Linux (personal list only).
-$userJs = 'user_pref("privacy.fingerprintingProtection.granularOverrides", ''[{"firstPartyDomain":"google.com","overrides":"-AllTargets"}]'');'
+$userJs = 'user_pref("privacy.fingerprintingProtection.granularOverrides", ''[{"firstPartyDomain":"google.com","overrides":"-AllTargets"},{"firstPartyDomain":"roadarium.com","overrides":"-AllTargets"}]'');'
 
 New-Item -ItemType Directory -Force -Path $lw, $tri, $triThemes | Out-Null
 # The Liberation fonts in the overrides are a Linux fix and are not installed on Windows, so sites

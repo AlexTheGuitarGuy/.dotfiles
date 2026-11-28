@@ -34,7 +34,7 @@ It copies:
 - `librewolf.overrides.cfg` to `%USERPROFILE%\.librewolf\` (stay logged in, sync on, session restore, title bar, cookie banners, faster loading), with the Linux font prefs turned into resets so sites keep the Windows default fonts
 - `tridactylrc` and the Catppuccin theme to `%USERPROFILE%\.config\tridactyl\`
 - the CSS (hidden tab bar, `about:` pages, Sidebery styling) into every profile's `chrome` folder, with the mauve accent swapped for blue as on Linux
-- a `user.js` into every profile that exempts `google.com` from fingerprinting protection, as on Linux
+- a `user.js` into every profile that exempts `google.com` and `roadarium.com` from fingerprinting protection, as on Linux
 
 It should print "copied chrome and user.js to ...". The script copies instead of linking, so after a dotfiles change run `git pull` and the script again.
 
