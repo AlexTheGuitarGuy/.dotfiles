@@ -4,6 +4,11 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
+- [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
+      (runs at logon from the HKCU Run key `Steam`; the original value is in `steam-autostart-original.txt` next to the script).
+      In Big Picture start a few games and check: Ludusavi dialogs can be handled with the controller, playtime counts, overlay
+      works. Unknown: whether Steam puts its own `steam.exe -silent` back into the Run key when its startup setting changes.
+      No artwork yet (SteamGridDB would need an API key).
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
       suggestions, telemetry where it can be turned off). Unknown: which PowerToys modules are wanted and which
       debloat tool, if any (decide when starting).
