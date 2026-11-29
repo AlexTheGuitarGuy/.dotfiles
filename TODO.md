@@ -7,7 +7,10 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
       (scheduled task `Sync Steam game shortcuts` at logon; it skips the sync when Steam already runs). After the next logon
       check that the task's last result is 0. In Big Picture start a few games and check: Ludusavi dialogs can be handled with
-      the controller, playtime counts, overlay works. No artwork yet (SteamGridDB would need an API key).
+      the controller, playtime counts, overlay works. Check that the `non-steam` collection shows the games and still does
+      after a day (the script writes it locally; unknown whether Steam uploads it or a cloud copy overwrites it). Store art
+      came for 14 games; Fear & Hunger and Hylics got only the wide banner, and Electric Zine Maker, EndRoll, OFF,
+      Minecraft, Roadarium and both SWAT 4 have none (SteamGridDB would need an API key).
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
       suggestions, telemetry where it can be turned off). Unknown: which PowerToys modules are wanted and which
       debloat tool, if any (decide when starting).
