@@ -40,7 +40,9 @@ Personal open tasks. Work tasks live in the work repo.
       `0003 Nix` and `0004 Linux Boot Manager` are active. The user switched it off because with it on, boot hung in
       an endless SSD integrity check. The `.efi` is gone: `/boot/EFI` holds only `BOOT Dell Linux Microsoft nixos
       systemd`, so that entry points at a missing file, which likely made the Dell firmware fall into its recovery
-      check (unverified). Fixing needs a fresh PowerMonkey build with the offsets compiled in, copied to the ESP, then
+      check. Supporting evidence: `/boot/EFI/Dell/logs/diags_current.xml` (newest run only, 2026-10-31) shows the
+      SupportAssist preboot diagnostics testing memory and hard drive after "No bootable devices found", aborted
+      with F2; it may be from the NixOS install rather than the PowerMonkey entry. Fixing needs a fresh PowerMonkey build with the offsets compiled in, copied to the ESP, then
       the entry switched on (or chained from systemd-boot). Unknown: the old build or source, and the offsets that
       were stable. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
