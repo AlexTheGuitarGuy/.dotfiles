@@ -44,7 +44,10 @@ Personal open tasks. Work tasks live in the work repo.
       SupportAssist preboot diagnostics testing memory and hard drive after "No bootable devices found", aborted
       with F2; it may be from the NixOS install rather than the PowerMonkey entry. Fixing needs a fresh PowerMonkey build with the offsets compiled in, copied to the ESP, then
       the entry switched on (or chained from systemd-boot). Unknown: the old build or source, and the offsets that
-      were stable. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
+      were stable. Not in `~` on Linux nor in `~/t7-backup-2026-11-09` (searched 2026-11-30 for `*powermonkey*` and
+      `CONFIGURATION.c`). Still to search: the old Kubuntu 970 EVO (the user will connect it; mount read-only, search
+      its root and ESP) and the Windows disk. If neither has it, rebuild from the GitHub source and find the offsets
+      again by stability testing. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
