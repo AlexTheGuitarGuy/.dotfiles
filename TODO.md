@@ -33,27 +33,29 @@ Personal open tasks. Work tasks live in the work repo.
 
 - [ ] Move every account that supports it to passkeys (stored in Proton Pass). Start with
       the important ones (mail, GitHub, Google, bank), keep the password plus 2FA where passkeys are not offered.
-- [ ] Fix the undervolt with PowerMonkey (UEFI undervolting driver for Intel, runs before any OS). It worked until
-      Windows was reinstalled and broke after that. Likely cause: the reinstall rewrote the UEFI boot order or the
-      ESP entries, so PowerMonkey is no longer started. Confirmed 2026-11-30: entry `Boot0000 temp` points at
-      `\EFI\PowerMonkey\bootx64.efi` but is inactive and not first in BootOrder (`0002,0004,0000,0001,0003`); only
-      `0003 Nix` and `0004 Linux Boot Manager` are active. The user switched it off because with it on, boot hung in
-      an endless SSD integrity check. The `.efi` is gone: `/boot/EFI` holds only `BOOT Dell Linux Microsoft nixos
-      systemd`, so that entry points at a missing file, which likely made the Dell firmware fall into its recovery
-      check. Supporting evidence: `/boot/EFI/Dell/logs/diags_current.xml` (newest run only, 2026-10-31) shows the
-      SupportAssist preboot diagnostics testing memory and hard drive after "No bootable devices found", aborted
-      with F2; it may be from the NixOS install rather than the PowerMonkey entry. Fixing needs a fresh PowerMonkey build with the offsets compiled in, copied to the ESP, then
-      the entry switched on (or chained from systemd-boot). Unknown: the old build or source, and the offsets that
-      were stable. Not in `~` on Linux nor in `~/t7-backup-2026-11-09` (searched 2026-11-30 for `*powermonkey*` and
-      `CONFIGURATION.c`). Still to search: the old Kubuntu 970 EVO (the user will connect it; mount read-only, search
-      its root and ESP) and the Windows disk; the friend's modified `CONFIGURATION.c` would give the offsets back.
-      Built 2026-11-30: `~/projects/powermonkey/build/PowerMonkey-80mV.efi` (upstream clone, `CONFIGURATION.c` cut
-      down to -80 mV core and cache, nothing else, no OC lock; upstream file kept as `CONFIGURATION.c.upstream`;
-      built with EDK2 202602, GCC5 toolchain, in a nix shell). Installed 2026-11-30 as the manual systemd-boot entry `/boot/loader/entries/powermonkey.conf` (file `/boot/EFI/PowerMonkey/PowerMonkey.efi`, not the default; remove both to undo). Test 2026-11-30: it hangs on a black screen before its banner (EDK2 HelloWorld from the same toolchain runs fine, so the PowerMonkey code hangs, cause unknown). The overclock lock is off (MSR 0x194 bit 20 = 0) and a -10 mV write through MSR 0x150 read back fine, so undervolting works on BIOS 1.27.0 without any unlock. Options: a trace build (`ENABLE_MINILOG_TRACING`) to find the hang, or `services.undervolt` on Linux plus ThrottleStop on Windows. Linux now uses `services.undervolt` at -80 mV core and cache (hosts/dell-g5, 2026-11-30). Bench (`~/projects/powermonkey/uv-bench.sh`, results in `results.tsv` there; 60 s stress-ng on 6 threads, AC): stock 84/89 °C and 89/92 °C (second run started warmer), -80 mV 74/77 and 75/79 °C avg/peak, same 3999 MHz, throughput within noise (9181-9616 ops/s), so no clock stretching. Next: try -100 mV with the same bench, check Windows (ThrottleStop, VBS) or debug PowerMonkey with a trace build, and delete the test boot entries. Old next step: run it from that entry, check with
-      `intel-undervolt read`, then stress test. Plan for that: build upstream https://github.com/psyq321/PowerMonkey (EDK2; the i7-9750H, Coffee Lake, is
-      supported; Secure Boot is off), start at about -80 mV core and cache with nothing else changed, copy it to the
-      ESP with systemd-boot kept as fallback, then stress test (`stress-ng` plus a game or a build) and step down
-      10-20 mV until unstable, then back off one step. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
+- [ ] PowerMonkey (https://github.com/psyq321/PowerMonkey, UEFI undervolt that runs before any OS) so the undervolt
+      works for Windows and Linux alike. State 2026-11-30:
+      - Undervolting works on BIOS 1.27.0 without any unlock: overclock lock off (MSR 0x194 bit 20 = 0), a write
+        through the OC mailbox (MSR 0x150) reads back. Linux already runs -80 mV through `services.undervolt`.
+      - Build: `~/projects/powermonkey/build/PowerMonkey-80mV.efi` (upstream clone, `CONFIGURATION.c` cut down to
+        -80 mV core and cache, nothing else, no OC lock; upstream file kept as `CONFIGURATION.c.upstream`; EDK2
+        202602, GCC5 toolchain, nix shell with `gcc-ar` from `gcc.cc` on PATH and `NIX_HARDENING_ENABLE=`).
+      - It hangs on a black screen before printing its banner when started from a systemd-boot entry; EDK2
+        HelloWorld from the same toolchain runs fine, so the cause is in PowerMonkey (before the banner it only
+        runs `DetectCpu`, which reads BCLK through the mailbox, and the TSC setup). The test entries are deleted.
+      - Next: a trace build (`ENABLE_MINILOG_TRACING` in `CONFIGURATION.h`) and a photo of where it stops; maybe
+        try an older EDK2 or GCC. Once it runs: first in the firmware BootOrder before systemd-boot, then drop
+        `services.undervolt`.
+      - The friend's modified build may hold a fix or the old offsets: search the old Kubuntu 970 EVO (the user
+        will connect it; mount read-only, root and ESP) and the Windows disk. Not in `~` or `~/t7-backup-*`.
+      - Firmware entries: `0000 temp` points at the missing `\EFI\PowerMonkey\bootx64.efi` (the user switched it
+        off: with it on, boot fell into Dell's preboot diagnostics, "No bootable devices found",
+        `/boot/EFI/Dell/logs/diags_current.xml`); `0001 Ubuntu` is the old Kubuntu shim. Both can be deleted.
+- [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): check after the next reboot
+      that it applied (OC mailbox read shows `f5c00000`), watch a few days for freezes or MCE errors
+      (`journalctl -k | grep -i mce`). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
+      (60 s stress-ng on 6 threads, results in `results.tsv` next to it). Baseline 2026-11-30 on AC: stock
+      84/89 °C, -80 mV 74/77 °C avg/peak, same 3999 MHz, throughput within noise.
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
