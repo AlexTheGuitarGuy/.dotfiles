@@ -38,12 +38,11 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
-- [ ] Decide the backup layout before setting up restic (raised 2026-11-23 on Windows). Idea: the T7 (931 GB, 629 GB
-      free, exFAT, restic works on it) holds one restic repo for Windows and Linux (dedup, versions, encryption).
-      Problem: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and
-      the rest), which is an original, not a backup, and a T7 repo shares the disk with it. So the T7 itself needs a
-      second copy elsewhere, at least its unique part: keep `~/t7-backup-*` (or a restic copy of it) on the Linux
-      disk, the old 970 EVO, or a cloud repo. Everything is in one place today; only a cloud repo would be offsite.
+- [ ] Backup layout, decided 2026-11-30: one restic repo on the T7 for Windows and Linux, no second SSD, no cloud.
+      Open: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and the
+      rest), and a repo on the same disk does not protect it. Options: a restic repo of the T7-only folders on the
+      laptop disk (1.2 TB free), or keep `~/t7-backup-2026-11-09` as that copy. Decide before deleting it.
+- [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
 - [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
       anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
       online. First list the largest folders (https://drive.google.com/drive/quota, sorted by size, or rclone with the
@@ -61,8 +60,7 @@ Personal open tasks. Work tasks live in the work repo.
       `Music - song ideas\FL Studio and plugin data` was deleted on purpose (FL 12 factory content and installer
       leftovers, nothing of the user's), and so was `Misc\Old PC\old-windows-configs` (caches, logs, no stored
       credentials).
-- [ ] Backups with restic, target per the backup layout item: the T7, the old Kubuntu 970 EVO (wipes that disk; not
-      in the laptop and not at hand on 2026-11-20) or a cloud repo. The Windows T7 tasks are done (2026-11-23), so
+- [ ] Backups with restic into one repo on the T7 (see the backup layout item). The Windows T7 tasks are done (2026-11-23), so
       the Windows data is in its final place. Measured 2026-11-23, about 65-75 GB before compression, plus about
       9 GB for `my_files\games\emulators` (ROMs and ISOs now only on C:):
       - Linux, about 30 GB: `~` without `t7-backup-*`, `t7-cleanup`, `.cache`, `.npm`, `.local/share/pnpm`,
