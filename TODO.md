@@ -10,9 +10,10 @@ Personal open tasks. Work tasks live in the work repo.
       Godot folder in `%APPDATA%\Godot\app_userdata`) that no Ludusavi entry covers: back them up or delete them.
 - [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
       (scheduled task `Sync Steam game shortcuts` at logon; it skips the sync when Steam already runs). After the next logon
-      check that the task's last result is 0. In Big Picture start a few games and check: Ludusavi dialogs can be handled with
-      the controller, playtime counts, overlay works. When a new shortcut is added, check that it shows up in the `non-steam`
-      collection (the logon sync writes the collection file locally; Steam only uploads it with the next collection change). Every game
+      check that the task's last result is 0. In Big Picture start a few games and check: playtime counts, overlay works
+      (Ludusavi no longer asks; only an older-than-live restore prompts, see `--ask-downgrade`). Check that the `non-steam`
+      collection still lists the games: Steam keeps non-Steam games out of the uploaded collection, so their membership
+      lives only in the local collection file the sync writes. Every game
       has artwork now (Steam store pages, or hand-made files in `C:\my_files\games\tools\art\<shortcut name>\`); check
       that it looks right in Big Picture.
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
