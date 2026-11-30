@@ -4,6 +4,8 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
+- [ ] Once restic runs, make sure it covers `C:\my_files\games\tools\` (the Steam sync and Ludusavi shortcut scripts, the
+      hand-made Steam art in `art\` and the icons in `icons\`). Nothing else keeps a copy; they are not in git.
 - [ ] Decide on three save folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one
       Godot folder in `%APPDATA%\Godot\app_userdata`) that no Ludusavi entry covers: back them up or delete them.
 - [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
