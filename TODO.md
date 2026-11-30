@@ -4,11 +4,8 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Decide which PSP saves Ludusavi should back up. The `Emulator saves: PSP` custom game covers `psp backup\PSP\SAVEDATA`
-      and the DaedalusX64 `SaveStates`, but not `psp\shit` (Final Fantasy Type-0, Metal Gear with about 860 MB of data,
-      Worms) or DaedalusX64 `SaveGames`, all under `C:\my_files\games\emulators\PSP (portable)\`. Also decide on three save
-      folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one Godot folder in
-      `%APPDATA%\Godot\app_userdata`) that no Ludusavi entry covers.
+- [ ] Decide on three save folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one
+      Godot folder in `%APPDATA%\Godot\app_userdata`) that no Ludusavi entry covers: back them up or delete them.
 - [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
       (scheduled task `Sync Steam game shortcuts` at logon; it skips the sync when Steam already runs). After the next logon
       check that the task's last result is 0. In Big Picture start a few games and check: Ludusavi dialogs can be handled with
