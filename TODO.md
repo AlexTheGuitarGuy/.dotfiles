@@ -37,9 +37,12 @@ Personal open tasks. Work tasks live in the work repo.
       Windows was reinstalled and broke after that. Likely cause: the reinstall rewrote the UEFI boot order or the
       ESP entries, so PowerMonkey is no longer started. Confirmed 2026-11-30: entry `Boot0000 temp` points at
       `\EFI\PowerMonkey\bootx64.efi` but is inactive and not first in BootOrder (`0002,0004,0000,0001,0003`); only
-      `0003 Nix` and `0004 Linux Boot Manager` are active. Next: check (root) that the `.efi` is still on the ESP,
-      then either activate `0000` and put it first, or chain it from systemd-boot. Unknown: where the PowerMonkey
-      config is, and the offsets that were stable. Also stale: `0001 Ubuntu` (old Kubuntu shim).
+      `0003 Nix` and `0004 Linux Boot Manager` are active. The user switched it off because with it on, boot hung in
+      an endless SSD integrity check. The `.efi` is gone: `/boot/EFI` holds only `BOOT Dell Linux Microsoft nixos
+      systemd`, so that entry points at a missing file, which likely made the Dell firmware fall into its recovery
+      check (unverified). Fixing needs a fresh PowerMonkey build with the offsets compiled in, copied to the ESP, then
+      the entry switched on (or chained from systemd-boot). Unknown: the old build or source, and the offsets that
+      were stable. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
