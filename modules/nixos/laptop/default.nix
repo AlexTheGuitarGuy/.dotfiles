@@ -17,6 +17,11 @@
         runtimeInputs = with pkgs; [chntpw ntfs3g];
         text = builtins.readFile ./bt-sync-windows-key.sh;
       })
+      (pkgs.writeShellApplication {
+        name = "bt-fix";
+        runtimeInputs = with pkgs; [bluez wireplumber];
+        text = builtins.readFile ./bt-fix.sh;
+      })
     ];
   };
 }
