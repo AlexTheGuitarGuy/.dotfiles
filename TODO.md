@@ -47,7 +47,10 @@ Personal open tasks. Work tasks live in the work repo.
       were stable. Not in `~` on Linux nor in `~/t7-backup-2026-11-09` (searched 2026-11-30 for `*powermonkey*` and
       `CONFIGURATION.c`). Still to search: the old Kubuntu 970 EVO (the user will connect it; mount read-only, search
       its root and ESP) and the Windows disk; the friend's modified `CONFIGURATION.c` would give the offsets back.
-      Otherwise: build upstream https://github.com/psyq321/PowerMonkey (EDK2; the i7-9750H, Coffee Lake, is
+      Built 2026-11-30: `~/projects/powermonkey/build/PowerMonkey-80mV.efi` (upstream clone, `CONFIGURATION.c` cut
+      down to -80 mV core and cache, nothing else, no OC lock; upstream file kept as `CONFIGURATION.c.upstream`;
+      built with EDK2 202602, GCC5 toolchain, in a nix shell). Next: test it from a systemd-boot entry, check with
+      `intel-undervolt read`, then stress test. Plan for that: build upstream https://github.com/psyq321/PowerMonkey (EDK2; the i7-9750H, Coffee Lake, is
       supported; Secure Boot is off), start at about -80 mV core and cache with nothing else changed, copy it to the
       ESP with systemd-boot kept as fallback, then stress test (`stress-ng` plus a game or a build) and step down
       10-20 mV until unstable, then back off one step. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
