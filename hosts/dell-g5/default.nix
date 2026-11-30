@@ -83,6 +83,12 @@
     configurationLimit = 10;
   };
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # i7-9750H: the BIOS leaves the OC mailbox unlocked; undervolt sets core and cache alike.
+  services.undervolt = {
+    enable = true;
+    coreOffset = -80;
+  };
   zramSwap.enable = true;
 
   time.timeZone = "Europe/Chisinau";
