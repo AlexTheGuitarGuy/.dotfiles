@@ -49,7 +49,7 @@ Personal open tasks. Work tasks live in the work repo.
       its root and ESP) and the Windows disk; the friend's modified `CONFIGURATION.c` would give the offsets back.
       Built 2026-11-30: `~/projects/powermonkey/build/PowerMonkey-80mV.efi` (upstream clone, `CONFIGURATION.c` cut
       down to -80 mV core and cache, nothing else, no OC lock; upstream file kept as `CONFIGURATION.c.upstream`;
-      built with EDK2 202602, GCC5 toolchain, in a nix shell). Next: test it from a systemd-boot entry, check with
+      built with EDK2 202602, GCC5 toolchain, in a nix shell). Installed 2026-11-30 as the manual systemd-boot entry `/boot/loader/entries/powermonkey.conf` (file `/boot/EFI/PowerMonkey/PowerMonkey.efi`, not the default; remove both to undo). Next: run it from that entry, check with
       `intel-undervolt read`, then stress test. Plan for that: build upstream https://github.com/psyq321/PowerMonkey (EDK2; the i7-9750H, Coffee Lake, is
       supported; Secure Boot is off), start at about -80 mV core and cache with nothing else changed, copy it to the
       ESP with systemd-boot kept as fallback, then stress test (`stress-ng` plus a game or a build) and step down
