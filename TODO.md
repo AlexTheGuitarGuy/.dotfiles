@@ -35,9 +35,11 @@ Personal open tasks. Work tasks live in the work repo.
       the important ones (mail, GitHub, Google, bank), keep the password plus 2FA where passkeys are not offered.
 - [ ] Fix the undervolt with PowerMonkey (UEFI undervolting driver for Intel, runs before any OS). It worked until
       Windows was reinstalled and broke after that. Likely cause: the reinstall rewrote the UEFI boot order or the
-      ESP entries, so PowerMonkey is no longer started. Check the boot entries (`efibootmgr -v`) and whether its
-      `.efi` is still on the ESP; systemd-boot can also chain it. Unknown: where the old PowerMonkey build and its
-      config are, and the offsets that were stable.
+      ESP entries, so PowerMonkey is no longer started. Confirmed 2026-11-30: entry `Boot0000 temp` points at
+      `\EFI\PowerMonkey\bootx64.efi` but is inactive and not first in BootOrder (`0002,0004,0000,0001,0003`); only
+      `0003 Nix` and `0004 Linux Boot Manager` are active. Next: check (root) that the `.efi` is still on the ESP,
+      then either activate `0000` and put it first, or chain it from systemd-boot. Unknown: where the PowerMonkey
+      config is, and the offsets that were stable. Also stale: `0001 Ubuntu` (old Kubuntu shim).
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
