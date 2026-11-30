@@ -46,8 +46,11 @@ Personal open tasks. Work tasks live in the work repo.
       the entry switched on (or chained from systemd-boot). Unknown: the old build or source, and the offsets that
       were stable. Not in `~` on Linux nor in `~/t7-backup-2026-11-09` (searched 2026-11-30 for `*powermonkey*` and
       `CONFIGURATION.c`). Still to search: the old Kubuntu 970 EVO (the user will connect it; mount read-only, search
-      its root and ESP) and the Windows disk. If neither has it, rebuild from the GitHub source and find the offsets
-      again by stability testing. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
+      its root and ESP) and the Windows disk; the friend's modified `CONFIGURATION.c` would give the offsets back.
+      Otherwise: build upstream https://github.com/psyq321/PowerMonkey (EDK2; the i7-9750H, Coffee Lake, is
+      supported; Secure Boot is off), start at about -80 mV core and cache with nothing else changed, copy it to the
+      ESP with systemd-boot kept as fallback, then stress test (`stress-ng` plus a game or a build) and step down
+      10-20 mV until unstable, then back off one step. Stale entries that could be deleted: `0000 temp` and `0001 Ubuntu` (old Kubuntu shim).
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
