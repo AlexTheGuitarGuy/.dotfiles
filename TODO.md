@@ -4,6 +4,9 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
+- [ ] Move the T7-only data (about 300 GB, see the Linux backup layout item) to its Windows locations. First check
+      that C: has at least 350 GB free. Verify each folder after copying (file count, or hashes). Also turn off Fast
+      Startup, so Linux can mount the Windows disk read-only for restic (ntfs3 refuses a hibernated volume).
 - [ ] Once restic runs, make sure it covers `C:\my_files\games\tools\` (the Steam sync and Ludusavi shortcut scripts, the
       hand-made Steam art in `art\` and the icons in `icons\`). Nothing else keeps a copy; they are not in git.
 - [ ] Decide on three save folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one
@@ -39,9 +42,10 @@ Personal open tasks. Work tasks live in the work repo.
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
 - [ ] Backup layout, decided 2026-11-30: one restic repo on the T7 for Windows and Linux, no second SSD, no cloud.
-      Open: the T7 also holds data that exists only there (Movies, Family, Phone backups, Japanese, Documents and the
-      rest), and a repo on the same disk does not protect it. Options: a restic repo of the T7-only folders on the
-      laptop disk (1.2 TB free), or keep `~/t7-backup-2026-11-09` as that copy. Decide before deleting it.
+      The data that exists only on the T7 (Movies, Family, Phone backups, Japanese, Documents and the rest, about
+      300 GB) moves to its Windows locations (see the Windows item), so the T7 ends up holding only the repo. Order:
+      move on Windows, verify on Linux against `~/t7-backup-2026-11-09`, set up restic, first backup plus a test
+      restore, then wipe the old files on the T7 and delete `~/t7-backup-*` and `~/t7-cleanup`.
 - [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
 - [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
       anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
@@ -52,8 +56,8 @@ Personal open tasks. Work tasks live in the work repo.
       48 games in `C:\my_files\games\ludusavi-backup`, 8.3 GB), and restic carries that folder offsite. Unknown: which Google
       account it is (a Drive search through the connector found no files) and what is on it.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
-      on the reorganized drive, and only after the T7-only data has another copy (see the backup layout item);
-      today this is that copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
+      on the reorganized drive, and only after the moved T7 data is on Windows and in a verified restic backup (see
+      the backup layout item); until then this is its only other copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
       `C:\my_files\games\saves\old-pc` and `C:\my_files\games\emulators` on 2026-11-23 (every file checked by
       SHA-256 before deleting), so count them as present. The same holds for `Music - song ideas\Ableton User Library`
       (now in `Documents\Ableton\User Library`) and `muzica mea\Samples` (now in `C:\my_files\music\samples`).
