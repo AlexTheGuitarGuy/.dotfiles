@@ -7,8 +7,8 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Check the Steam non-Steam games synced from `C:\my_files\games\shortcuts` by `C:\my_files\games\tools\Sync-SteamShortcuts.ps1`
       (scheduled task `Sync Steam game shortcuts` at logon; it skips the sync when Steam already runs). After the next logon
       check that the task's last result is 0. In Big Picture start a few games and check: Ludusavi dialogs can be handled with
-      the controller, playtime counts, overlay works. Check that the `non-steam` collection shows the games and still does
-      after a day (the script writes it locally; unknown whether Steam uploads it or a cloud copy overwrites it). Every game
+      the controller, playtime counts, overlay works. When a new shortcut is added, check that it shows up in the `non-steam`
+      collection (the logon sync writes the collection file locally; Steam only uploads it with the next collection change). Every game
       has artwork now (Steam store pages, or hand-made files in `C:\my_files\games\tools\art\<shortcut name>\`); check
       that it looks right in Big Picture.
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
