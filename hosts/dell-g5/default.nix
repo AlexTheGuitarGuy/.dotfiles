@@ -83,6 +83,8 @@
     configurationLimit = 10;
   };
   boot.loader.efi.canTouchEfiVariables = true;
+  # s2idle never reaches a low-power state here: the closed laptop stays warm and drains overnight.
+  boot.kernelParams = ["mem_sleep_default=deep"];
 
   # i7-9750H: the BIOS leaves the OC mailbox unlocked; undervolt sets core and cache alike.
   services.undervolt = {
