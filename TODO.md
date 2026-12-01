@@ -51,6 +51,11 @@ Personal open tasks. Work tasks live in the work repo.
       - Firmware entries: `0000 temp` points at the missing `\EFI\PowerMonkey\bootx64.efi` (the user switched it
         off: with it on, boot fell into Dell's preboot diagnostics, "No bootable devices found",
         `/boot/EFI/Dell/logs/diags_current.xml`); `0001 Ubuntu` is the old Kubuntu shim. Both can be deleted.
+- [ ] Test S3 sleep (`mem_sleep_default=deep`, hosts/dell-g5, 2026-12-01; s2idle left the closed laptop warm and
+      drained in a backpack overnight). After `rebuild` and a reboot: `cat /sys/power/mem_sleep` shows `[deep]`;
+      suspend, wake, check display, Wi-Fi, Bluetooth, external monitor and that the undervolt is back (`f5c00000`);
+      then 30 min suspended on battery, battery % before and after (S3 should lose about 1%). If wake breaks,
+      remove the kernel param. Optional later: suspend-then-hibernate, which needs disk swap (only zram today).
 - [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): check after the next reboot
       that it applied (OC mailbox read shows `f5c00000`), watch a few days for freezes or MCE errors
       (`journalctl -k | grep -i mce`). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
