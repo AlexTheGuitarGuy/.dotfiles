@@ -7,14 +7,13 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Move the T7-only data (about 300 GB, see the Linux backup layout item) to its Windows locations. First check
       that C: has at least 350 GB free. Verify each folder after copying (file count, or hashes). Also turn off Fast
       Startup, so Linux can mount the Windows disk read-only for restic (ntfs3 refuses a hibernated volume).
-- [ ] Google Drive, last step: compare `/run/media/alex/T7/google-drive-2026-12-01/ludusavi-backup` (8124 files,
-      verified against Drive) with `C:\my_files\games\ludusavi-backup`, then delete `Dell G5 5590/ludusavi-backup`
-      on Drive (hidden "Computers" area, 7.98 GiB; rclone remote `gdrive` on Linux has write access) and empty the
-      bin. The rest of the cleanup is done (2026-12-01, account at 12.25 of 15 GiB): top-level files, `Shit` and 24
-      Google Docs are on the T7 in `google-drive-2026-12-01/` (the Docs as Office files in `google-docs-archive/`,
-      for the user to sort) and deleted on Drive. Stays on Drive on purpose: 8 Google Docs, `RetroArch sync`, the
-      trip media in the other person's shared folders (never touch), the WhatsApp/Viber backups (about 1.2 GiB).
-      Move `google-drive-2026-12-01/` along with the other T7 data.
+- [ ] Compare the old Drive Ludusavi backup, now only on the T7
+      (`/run/media/alex/T7/google-drive-2026-12-01/ludusavi-backup`, 8124 files, verified against Drive before it was
+      deleted there on 2026-12-01), with `C:\my_files\games\ludusavi-backup`; keep anything only the old one has.
+      The Google Drive cleanup is otherwise done (2026-12-01): top-level files, `Shit`, 24 Google Docs (as Office
+      files in `google-docs-archive/`, for the user to sort) and this backup are on the T7 and deleted on Drive. Stays
+      on Drive on purpose: 8 Google Docs, `RetroArch sync`, the trip media in the other person's shared folders (never
+      touch), the WhatsApp/Viber backups (about 1.2 GiB). Move `google-drive-2026-12-01/` along with the other T7 data.
 - [ ] Once restic runs, make sure it covers `C:\my_files\games\tools\` (the Steam sync and Ludusavi shortcut scripts, the
       hand-made Steam art in `art\` and the icons in `icons\`). Nothing else keeps a copy; they are not in git.
 - [ ] Decide on three save folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one
