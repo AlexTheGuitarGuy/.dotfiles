@@ -70,6 +70,17 @@ Personal open tasks. Work tasks live in the work repo.
       move on Windows, verify on Linux against `~/t7-backup-2026-11-09`, set up restic, first backup plus a test
       restore, then wipe the old files on the T7 and delete `~/t7-backup-*` and `~/t7-cleanup`.
 - [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
+- [ ] Google Drive cleanup, started 2026-12-01 (rclone remote `gdrive`, read-only; account over its 15 GiB limit
+      at 15.10 GiB). Copies go to `/run/media/alex/T7/google-drive-2026-12-01/`. Steps and decisions:
+      - `Dell G5 5590/ludusavi-backup` (7.98 GiB, hidden "Computers" area, stale since Ludusavi backs up locally):
+        copy to the T7, then on Windows compare it with `C:\my_files\games\ludusavi-backup` before deleting it
+        on Drive.
+      - My Drive top-level files (2.04 GiB: own March 2026 trip photos, 2022 archives, PDFs, zip) and `Shit`
+        (0.82 GiB): copy to the T7, `rclone check`, then delete on Drive (needs a write login).
+      - Never touch the trip media in the other person's shared folders, although the user owns those files.
+      - `RetroArch sync` stays (sync). Google Docs, Sheets and Slides (32, 9 MB): the user decides which go.
+      - 1.23 GiB of hidden app data, likely WhatsApp and/or Viber backups: check drive.google.com, Settings,
+        Manage apps, and drive.google.com/drive/backups; decide in the apps whether to back up less.
 - [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
       anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
       online. First list the largest folders (https://drive.google.com/drive/quota, sorted by size, or rclone with the
