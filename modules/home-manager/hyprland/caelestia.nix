@@ -87,7 +87,7 @@ in {
             terminal = ["ghostty" "-e"];
             audio = ["pavucontrol"];
             playback = ["mpv"];
-            explorer = ["ghostty" "-e" "yazi"];
+            explorer = ["thunar"];
           };
           idle = {
             lockBeforeSleep = true;

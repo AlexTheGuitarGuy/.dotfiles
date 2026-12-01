@@ -280,7 +280,7 @@ diff -ruN a/modules/launcher/services/Files.qml b/modules/launcher/services/File
 +
 +    function open(path: string): void {
 +        if (path.endsWith("/"))
-+            Quickshell.execDetached(["ghostty", "-e", "yazi", path]);
++            Quickshell.execDetached(["thunar", path]);
 +        else
 +            Quickshell.execDetached(["xdg-open", path]);
 +    }
