@@ -84,8 +84,8 @@ Personal open tasks. Work tasks live in the work repo.
       - Never touch the trip media in the other person's shared folders, although the user owns those files.
       - `RetroArch sync` stays (sync). Google Docs, Sheets and Slides (32, 9 MB): 8 stay on Drive (resumes, thesis,
         current tables, the work doc, `Shit/CV`); the other 24 are exported as docx/xlsx/pptx to
-        `google-docs-archive/` on the T7 (2026-12-01) and still have to be moved to the Drive bin and the bin
-        emptied; the user deletes what is not needed from the T7 archive.
+        `google-docs-archive/` on the T7 and deleted on Drive (bin emptied, 2026-12-01); the user deletes what is
+        not needed from the T7 archive.
       - 1.23 GiB of hidden app data, likely WhatsApp and/or Viber backups: check drive.google.com, Settings,
         Manage apps, and drive.google.com/drive/backups; decide in the apps whether to back up less.
 - [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
