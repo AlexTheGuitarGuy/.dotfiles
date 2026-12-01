@@ -53,11 +53,11 @@ Personal open tasks. Work tasks live in the work repo.
         `/boot/EFI/Dell/logs/diags_current.xml`); `0001 Ubuntu` is the old Kubuntu shim. Both can be deleted.
 - [ ] Test S3 sleep (`mem_sleep_default=deep`, hosts/dell-g5, 2026-12-01; s2idle left the closed laptop warm and
       drained in a backpack overnight). First test 2026-12-01 passed: `[deep]` active, the
-      journal shows S3 entry and wake, display, Wi-Fi and Bluetooth fine, undervolt rewritten after wake. Still open:
+      journal shows S3 entry and wake, display, Wi-Fi and Bluetooth fine, undervolt back after wake (`f5c00000`). Still open:
       external monitor after wake, and 30 min suspended on battery, battery % before and after (S3 should lose about 1%). If wake breaks,
       remove the kernel param. Optional later: suspend-then-hibernate, which needs disk swap (only zram today).
-- [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): check after the next reboot
-      that it applied (OC mailbox read shows `f5c00000`), watch a few days for freezes or MCE errors
+- [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): applies at boot and after
+      S3 wake (checked 2026-12-01, OC mailbox read shows `f5c00000`). Watch a few days for freezes or MCE errors
       (`journalctl -k | grep -i mce`). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
       (60 s stress-ng on 6 threads, results in `results.tsv` next to it). Baseline 2026-11-30 on AC: stock
       84/89 °C, -80 mV 74/77 °C avg/peak, same 3999 MHz, throughput within noise.
