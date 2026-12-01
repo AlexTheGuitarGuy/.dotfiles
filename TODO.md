@@ -73,7 +73,9 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Google Drive cleanup, started 2026-12-01 (rclone remote `gdrive`, read-only; account over its 15 GiB limit
       at 15.10 GiB). Copies are on the T7 in `/run/media/alex/T7/google-drive-2026-12-01/` and verified with
       `rclone check` on 2026-12-01 (top level 68 files, `Shit` 18 plus `Downloads (2).rar`, `ludusavi-backup` 8124
-      files, 0 differences); nothing deleted on Drive yet. Steps and decisions:
+      files, 0 differences). Top-level files and `Shit` files deleted on Drive and the bin emptied on 2026-12-01
+      (2.85 GiB freed, account at 12.25 of 15 GiB). Still on Drive: `ludusavi-backup`, the Google Docs, the shared
+      trip folders, `RetroArch sync`. rclone `gdrive` now has write access (scope `drive`). Steps and decisions:
       - `Dell G5 5590/ludusavi-backup` (7.98 GiB, hidden "Computers" area, stale since Ludusavi backs up locally):
         copy to the T7, then on Windows compare it with `C:\my_files\games\ludusavi-backup` before deleting it
         on Drive.
