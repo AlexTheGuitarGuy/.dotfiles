@@ -7,6 +7,14 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Move the T7-only data (about 300 GB, see the Linux backup layout item) to its Windows locations. First check
       that C: has at least 350 GB free. Verify each folder after copying (file count, or hashes). Also turn off Fast
       Startup, so Linux can mount the Windows disk read-only for restic (ntfs3 refuses a hibernated volume).
+- [ ] Google Drive, last step: compare `/run/media/alex/T7/google-drive-2026-12-01/ludusavi-backup` (8124 files,
+      verified against Drive) with `C:\my_files\games\ludusavi-backup`, then delete `Dell G5 5590/ludusavi-backup`
+      on Drive (hidden "Computers" area, 7.98 GiB; rclone remote `gdrive` on Linux has write access) and empty the
+      bin. The rest of the cleanup is done (2026-12-01, account at 12.25 of 15 GiB): top-level files, `Shit` and 24
+      Google Docs are on the T7 in `google-drive-2026-12-01/` (the Docs as Office files in `google-docs-archive/`,
+      for the user to sort) and deleted on Drive. Stays on Drive on purpose: 8 Google Docs, `RetroArch sync`, the
+      trip media in the other person's shared folders (never touch), the WhatsApp/Viber backups (about 1.2 GiB).
+      Move `google-drive-2026-12-01/` along with the other T7 data.
 - [ ] Once restic runs, make sure it covers `C:\my_files\games\tools\` (the Steam sync and Ludusavi shortcut scripts, the
       hand-made Steam art in `art\` and the icons in `icons\`). Nothing else keeps a copy; they are not in git.
 - [ ] Decide on three save folders of games that are no longer installed (two Ren'Py folders in `%APPDATA%\RenPy`, one
@@ -70,32 +78,6 @@ Personal open tasks. Work tasks live in the work repo.
       move on Windows, verify on Linux against `~/t7-backup-2026-11-09`, set up restic, first backup plus a test
       restore, then wipe the old files on the T7 and delete `~/t7-backup-*` and `~/t7-cleanup`.
 - [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
-- [ ] Google Drive cleanup, started 2026-12-01 (rclone remote `gdrive`, read-only; account over its 15 GiB limit
-      at 15.10 GiB). Copies are on the T7 in `/run/media/alex/T7/google-drive-2026-12-01/` and verified with
-      `rclone check` on 2026-12-01 (top level 68 files, `Shit` 18 plus `Downloads (2).rar`, `ludusavi-backup` 8124
-      files, 0 differences). Top-level files and `Shit` files deleted on Drive and the bin emptied on 2026-12-01
-      (2.85 GiB freed, account at 12.25 of 15 GiB). Still on Drive: `ludusavi-backup`, the Google Docs, the shared
-      trip folders, `RetroArch sync`. rclone `gdrive` now has write access (scope `drive`). Steps and decisions:
-      - `Dell G5 5590/ludusavi-backup` (7.98 GiB, hidden "Computers" area, stale since Ludusavi backs up locally):
-        copy to the T7, then on Windows compare it with `C:\my_files\games\ludusavi-backup` before deleting it
-        on Drive.
-      - My Drive top-level files (2.04 GiB: own March 2026 trip photos, 2022 archives, PDFs, zip) and `Shit`
-        (0.82 GiB): copy to the T7, `rclone check`, then delete on Drive (needs a write login).
-      - Never touch the trip media in the other person's shared folders, although the user owns those files.
-      - `RetroArch sync` stays (sync). Google Docs, Sheets and Slides (32, 9 MB): 8 stay on Drive (resumes, thesis,
-        current tables, the work doc, `Shit/CV`); the other 24 are exported as docx/xlsx/pptx to
-        `google-docs-archive/` on the T7 and deleted on Drive (bin emptied, 2026-12-01); the user deletes what is
-        not needed from the T7 archive.
-      - 1.23 GiB of hidden app data, likely WhatsApp and/or Viber backups: check drive.google.com, Settings,
-        Manage apps, and drive.google.com/drive/backups; decide in the apps whether to back up less.
-- [ ] Free up Google Drive (full as of 2026-11-23): move every file that does not need to be reachable from
-      anywhere onto the T7, or onto whichever SSD the backup layout item picks, and keep on Drive only what has to be
-      online. First list the largest folders (https://drive.google.com/drive/quota, sorted by size, or rclone with the
-      `ludusavi-1789487517` remote in the Windows `rclone.conf`) and check the bin, which still counts. Copy, verify,
-      then delete on Drive. The old `ludusavi-backup` folder on Drive can simply be
-      deleted, but only once restic runs: Ludusavi backs up locally only since 2026-11-23 (Drive remote removed, all
-      48 games in `C:\my_files\games\ludusavi-backup`, 8.3 GB), and restic carries that folder offsite. Unknown: which Google
-      account it is (a Drive search through the connector found no files) and what is on it.
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive, and only after the moved T7 data is on Windows and in a verified restic backup (see
       the backup layout item); until then this is its only other copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
