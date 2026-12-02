@@ -41,6 +41,8 @@ Personal open tasks. Work tasks live in the work repo.
       stop working because of it, note which and decide then.
       Done when: the offset holds across boots and wakes, on AC and battery, for a few days. Then PowerMonkey can
       be dropped (Linux already covers boot and wake with `services.undervolt`).
+- [ ] Anki on Windows: sync once and choose download if asked (the collection was rebuilt on Linux 2026-12-03;
+      uploading from Windows would bring the old decks back).
 - [ ] Check what is in `C:\my_files\anki` (old Anki data or exports; the old decks were deleted 2026-12-02 and are
       not needed) and most likely delete it; then drop `anki` from the restic Windows paths.
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
@@ -162,10 +164,3 @@ Old Samsung phone:
 
 - [ ] Install an open source Android (LineageOS or another custom ROM). Unknown: the model, so which ROMs support
       it; check its codename on the LineageOS and XDA device lists first.
-
-## Anki
-
-- [ ] Sync after the limit change of 2026-12-03 (reviews unlimited): sync on Linux once more, then download on
-      AnkiDroid and Windows. Everything else about the decks and the regimen lives in `~/projects/anki`
-      (`REGIMEN.md`, and `CLAUDE.md` under "Open later": regimen review around 2026-12-20, sentence mining after
-      the Core part, Romanian when there are bookmarks).
