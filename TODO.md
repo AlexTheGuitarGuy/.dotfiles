@@ -37,6 +37,8 @@ Personal open tasks. Work tasks live in the work repo.
         the computer switches to battery". Check the offset after a sleep and wake cycle (ThrottleStop FIVR
         window or HWiNFO).
       - Defender: one report of a block (likely a company ASR policy); check it is not flagged.
+      Decided 2026-12-02: undervolt on Windows is wanted (gaming), so VBS goes off. If WSL2 or Docker Desktop
+      stop working because of it, note which and decide then.
       Done when: the offset holds across boots and wakes, on AC and battery, for a few days. Then PowerMonkey can
       be dropped (Linux already covers boot and wake with `services.undervolt`).
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
