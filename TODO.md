@@ -165,60 +165,20 @@ Old Samsung phone:
 
 ## Anki
 
-- [ ] English deck from the dictionary bookmarks: 458 words and phrases (2020-10 to 2026-11), exported 2026-12-02 from
-      Livio's English Dictionary - Offline as `~/Downloads/Telegram Desktop/dict_en_US.bookmarks` (gzip; after two
-      header lines JSON, `bookmarks` holds `en_US|<word>|<unix time>`). Decided 2026-12-02:
-      - Fields: word, IPA, word audio, part of speech, short definition in English only (fluent, these are rare
-        words), example sentence with audio. Recognition cards (word to meaning) only; plus an optional "Use"
-        field: filled in for a word, Anki adds a cloze card for it (conditional template).
-      - Sources and script in `~/projects/anki/`; the deck goes into Anki by `.apkg` import (or AnkiConnect),
-        never by editing `collection.anki2`. Note GUIDs come from the word, so a re-run after a new bookmark
-        export adds new words and updates old ones while keeping the review history.
-      Sources (tested 2026-12-02 on 30 sample words): Wiktionary through kaikki.org per-word JSONL
-      (`https://kaikki.org/dictionary/English/meaning/<w[0]>/<w[:2]>/<w>.jsonl`, needs a non-Python User-Agent)
-      found 30/30, IPA 24/30, a human word recording 27/30, a short example 16/30. Its first sense is often the
-      wrong or literal one (red herring, bender, besotted), so the meaning the word was looked up for gets picked
-      per word, with a short definition and a natural example sentence written where Wiktionary has none.
-      Audio: Wiktionary recordings for the word, TTS for sentences and missing words (edge-tts neural voices, or
-      Piper offline). Next: the script, then a review of the picked senses, build and import.
-- [ ] Old decks deleted 2026-12-02 (German Goethe A1/A2, A Frequency Dictionary of Dutch; collection now empty).
-      Left to do in Anki: Tools, Check Media, Delete Unused (744 MB, 22k files), and delete the four unused note
-      types (Goethe Vocab List, Audio Lang, A Frequency Dictionary of Dutch v2, Basic (and reversed card)-75aea).
-      Synced through AnkiWeb with AnkiDroid and Anki on Windows: sync from Linux first; if Anki asks for a full
-      sync, choose upload on Linux, then download on Windows and AnkiDroid, or the old decks come back.
-- [ ] Dutch learning regimen. The full directions (routine, Anki settings, content list) live in
-      `~/projects/anki/dutch/REGIMEN.md`; deck cleanup plan in `PLAN.md` next to it. Decided 2026-12-02:
-      - Level A1 to A2: knew the first ~2000 words of the old frequency deck, but cannot follow or speak on the
-        fly. Goal: understand and communicate ok-ish, no deadline. Often in Belgium (several months a year, Dutch
-        speakers around then; none at home now).
-      - Time: Anki in spare moments on the phone (AnkiDroid instead of scrolling), every day but lighter on
-        weekends; plus 30 minutes of everything else (content, mining), Monday to Friday.
-      - Limits by card count, not time: 15 new cards a day, maximum reviews 200 a day (high, so nothing piles
-        up), Easy Days Saturday and Sunday "Reduced" for fewer weekend reviews. Anki has no per-weekday new-card
-        limit: on weekends optionally set "Today only" to about 5 new cards.
-      - Flemish focus (stays in Gent, rarely in the Netherlands): deck audio with an `nl-BE` voice, Flemish
-        content (VRT MAX, Karrewiet, Flemish podcasts). Writing and grammar are standard Dutch.
-      - Method: input-based (understanding content just above the level) as the centre, Anki as support
-        (15 to 20 minutes), grammar only as reference, speaking practice in Belgium.
-      - Deck: start from the old ready-made frequency deck, comb it and delete unsalvageable cards, improve the
-        rest (nouns with de/het, word audio, example sentence with audio, irregular verb forms). Source: Anki's
-        backup `~/.local/share/Anki2/User 1/backups/backup-2026-12-02-21.33.56.colpkg` still holds "A Frequency
-        Dictionary of Dutch" (without media), or the shared deck on AnkiWeb.
-      - Card layout decided: recognition card for every word, listening card present but switched off, no
-        production card (details in REGIMEN.md). Voice: pick from the nl_BE samples (nathalie, rdh).
-      - Later: sentence-mining flows (cards from own content, scripts that add them automatically, OCR for
-        screenshots and the like). Refine the design before building; start once the Core part of the deck is through (about 2 months), not
-        after the whole deck.
-      - Old deck checked 2026-12-02 (extracted from the backup into the session scratchpad): 5838 notes in six
-        lists (Core 943, General 2004, Newspapers 1129, Fiction 1084, Web 523, Spoken 155), 5088 distinct words
-        (723 in more than one list). Fields: rank, word, part of speech with de/het, definition, Dutch example,
-        English translation, frequency, audio refs (the audio files were deleted with the unused media; they get
-        regenerated with a Flemish voice). Few real defects: duplicates across lists, 34 sentences over 25
-        words, some thin definitions ("volwaardig" = "full").
-      - Interests for content (2026-12-02): news (long-form podcast preferred), IT (likes Awesome; lighter is
-        fine), music (midwest emo, hardcore, DnB, jungle), documentaries (history, politics, personalities).
-        Starter list: Karrewiet (Ketnet, daily kids news, A2), Het Kwartier (VRT NWS, daily 15 min, three
-        stories), Onder ons: politiek (VRT NWS), Het verhaal van Vlaanderen (VRT MAX, 10 x 50 min history),
-        Amenra and De Doorn (Flemish lyrics, heavy). No Dutch-language IT channel found yet. Generic
-      starting settings (research 2026-12-02): FSRS on, desired retention 0.85 to 0.90, Optimize after about a
-      thousand reviews, 10 to 15 new cards a day, maximum reviews high, one learning step of 10 to 30 minutes.
+- [ ] English rare-words deck, `~/projects/anki/english/` (own git repo, `PLAN.md` there): 457 words and phrases
+      from the dictionary bookmarks ("pawn" dropped). Content done 2026-12-02 (sense picked per word, short English
+      definition, example sentence, IPA for 413). Audio in progress: Wiktionary word recordings (Wikimedia, User-Agent
+      with the GitHub profile URL, approved), Piper `en_US-lessac-high` for sentences and missing words. Next: skim
+      `build/review.md`, import `build/english.apkg`. Later bookmark exports: rebuild and re-import, review history
+      stays (GUIDs from the word).
+- [ ] Anki sync after the cleanup of 2026-12-02 (old decks deleted, unused media and four old note types removed
+      on Linux): the next sync from Linux asks for a full sync; choose upload there, then download on Windows and
+      AnkiDroid.
+- [ ] Dutch: regimen and deck. Directions (routine, Anki settings, content, card layout) in
+      `~/projects/anki/dutch/REGIMEN.md`, deck cleanup plan in `PLAN.md`; source `source/old-deck.json` (the old
+      frequency deck, 5838 notes, extracted from an Anki backup). Cleanup running 2026-12-02 (merge duplicates,
+      content pass, order Core, General, then frequency). Next: approve `build/dropped.md`, skim `build/review.md`,
+      pick the voice from `samples/` (nl_BE nathalie or rdh); then full audio and an `.apkg` with the decided
+      layout (recognition card, listening card off), import.
+      Later: review the regimen after 2 to 3 weeks of use; sentence-mining design once the Core part is through
+      (about 2 months). VRT MAX is blocked outside Belgium (needs confirmed nationality or residence).
