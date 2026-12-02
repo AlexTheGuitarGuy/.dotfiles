@@ -171,7 +171,8 @@ Old Samsung phone:
       removed before. Next sync from Linux asks for a full sync: choose upload there (about 170 MB of media), then
       download on Windows and AnkiDroid.
 - [ ] Dutch: regimen and deck. Directions (routine, Anki settings, content, card layout) in
-      `~/projects/anki/dutch/REGIMEN.md`, deck cleanup plan in `PLAN.md`; source `source/old-deck.json` (the old
+      `~/projects/anki/REGIMEN.md` (private repo `AlexTheGuitarGuy/anki`, `CLAUDE.md` there has the context), deck
+      cleanup plan in `dutch/PLAN.md`; source `dutch/source/old-deck.json` (the old
       frequency deck, 5838 notes, extracted from an Anki backup). Cleanup done 2026-12-02: 5081 words, 7 drops and the review approved.
       Audio: Microsoft nl-BE Dena and Arnaud alternating (`audio.py`, edge-tts via uv; about 10k files, cached,
       rerun continues). Built 2026-12-03: `build/dutch.apkg` (5081 notes, 10158 audio files, 144 MB;
