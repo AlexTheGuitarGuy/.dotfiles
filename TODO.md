@@ -4,7 +4,7 @@ Personal open tasks. Work tasks live in the work repo.
 
 ## Windows
 
-- [ ] Move the T7-only data (about 300 GB, see the Linux backup layout item) to its Windows locations. First check
+- [ ] Move the T7-only data (about 300 GB, see the Linux restic item) to its Windows locations. First check
       that C: has at least 350 GB free. Verify each folder after copying (file count, or hashes). Also turn off Fast
       Startup, so Linux can mount the Windows disk read-only for restic (ntfs3 refuses a hibernated volume).
 - [ ] Compare the old Drive Ludusavi backup, now only on the T7
@@ -74,16 +74,19 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive, and only after the moved T7 data is on Windows and in a verified restic backup (see
-      the backup layout item); until then this is its only other copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
+      the restic item); until then this is its only other copy. `Games\Saves` and `Games\Emulators` are no longer on the drive: they were moved to
       `C:\my_files\games\saves\old-pc` and `C:\my_files\games\emulators` on 2026-11-23 (every file checked by
       SHA-256 before deleting), so count them as present. The same holds for `Music - song ideas\Ableton User Library`
       (now in `Documents\Ableton\User Library`) and `muzica mea\Samples` (now in `C:\my_files\music\samples`).
       `Music - song ideas\FL Studio and plugin data` was deleted on purpose (FL 12 factory content and installer
       leftovers, nothing of the user's), and so was `Misc\Old PC\old-windows-configs` (caches, logs, no stored
       credentials).
-- [ ] Backups with restic into one repo on the T7 (see the backup layout item). The Windows T7 tasks are done (2026-11-23), so
-      the Windows data is in its final place. Measured 2026-11-23, about 65-75 GB before compression, plus about
-      9 GB for `my_files\games\emulators` (ROMs and ISOs now only on C:):
+- [ ] Backups with restic into one repo on the T7. Only part of the T7 data is on Windows so far (2026-11-23, see
+      the delete item above); the rest, about 300 GB, moves in the first Windows item. The Linux side (paths,
+      excludes, repo on the T7, timer) does not depend on that move and can be written now; the Windows paths and
+      the first full backup wait for it. Measured 2026-11-23, about 65-75 GB before compression, plus about
+      9 GB for `my_files\games\emulators` (ROMs and ISOs now only on C:), so about 370-380 GB once the 300 GB is
+      on Windows; fits the 1 TB T7:
       - Linux, about 30 GB: `~` without `t7-backup-*`, `t7-cleanup`, `.cache`, `.npm`, `.local/share/pnpm`,
         `.local/share/Steam`, `.minikube`, Trash, and `node_modules`, `dist`, `.nx`, `coverage` under `projects`.
         Keep `.git` and `.excluded/`. Five repos have no remote (`univer/asociatie-app`, `go/http_postgres_server`,
