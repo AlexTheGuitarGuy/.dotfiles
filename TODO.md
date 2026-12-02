@@ -207,7 +207,8 @@ Old Samsung phone:
       - Card layout decided: recognition card for every word, listening card present but switched off, no
         production card (details in REGIMEN.md). Voice: pick from the nl_BE samples (nathalie, rdh).
       - Later: sentence-mining flows (cards from own content, scripts that add them automatically, OCR for
-        screenshots and the like). Refine the design before building.
+        screenshots and the like). Refine the design before building; start once the Core part of the deck is through (about 2 months), not
+        after the whole deck.
       - Old deck checked 2026-12-02 (extracted from the backup into the session scratchpad): 5838 notes in six
         lists (Core 943, General 2004, Newspapers 1129, Fiction 1084, Web 523, Spoken 155), 5088 distinct words
         (723 in more than one list). Fields: rank, word, part of speech with de/het, definition, Dutch example,
