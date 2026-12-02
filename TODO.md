@@ -204,6 +204,8 @@ Old Samsung phone:
         rest (nouns with de/het, word audio, example sentence with audio, irregular verb forms). Source: Anki's
         backup `~/.local/share/Anki2/User 1/backups/backup-2026-12-02-21.33.56.colpkg` still holds "A Frequency
         Dictionary of Dutch" (without media), or the shared deck on AnkiWeb.
+      - Card layout decided: recognition card for every word, listening card present but switched off, no
+        production card (details in REGIMEN.md). Voice: pick from the nl_BE samples (nathalie, rdh).
       - Later: sentence-mining flows (cards from own content, scripts that add them automatically, OCR for
         screenshots and the like). Refine the design before building.
       - Old deck checked 2026-12-02 (extracted from the backup into the session scratchpad): 5838 notes in six
