@@ -165,21 +165,18 @@ Old Samsung phone:
 
 ## Anki
 
-- [ ] English rare-words deck, `~/projects/anki/english/` (own git repo, `PLAN.md` there): 457 words and phrases
-      from the dictionary bookmarks ("pawn" dropped). Content done 2026-12-02 (sense picked per word, short English
-      definition, example sentence, IPA for 413). Audio in progress: Wiktionary word recordings (Wikimedia, User-Agent
-      with the GitHub profile URL, approved), Piper `en_US-lessac-high` for sentences and missing words. Next: skim
-      `build/review.md`, import `build/english.apkg`. Later bookmark exports: rebuild and re-import, review history
-      stays (GUIDs from the word).
+- [ ] Import the English rare-words deck: `~/projects/anki/english/build/english.apkg` (457 words; own git repo,
+      `PLAN.md` there). Built 2026-12-02: word audio 422 Wiktionary recordings plus 35 Microsoft, sentences Microsoft
+      (Aria and Guy, edge-tts via uv). Suggested 10 new cards a day. Later bookmark exports: rebuild and re-import,
+      review history stays (GUIDs from the word).
 - [ ] Anki sync after the cleanup of 2026-12-02 (old decks deleted, unused media and four old note types removed
       on Linux): the next sync from Linux asks for a full sync; choose upload there, then download on Windows and
       AnkiDroid.
 - [ ] Dutch: regimen and deck. Directions (routine, Anki settings, content, card layout) in
       `~/projects/anki/dutch/REGIMEN.md`, deck cleanup plan in `PLAN.md`; source `source/old-deck.json` (the old
-      frequency deck, 5838 notes, extracted from an Anki backup). Cleanup running 2026-12-02 (merge duplicates,
-      content pass, order Core, General, then frequency). Cleanup done 2026-12-02: 5081 words, 7 drops approved, review
-      approved. Next: pick the voice (both voices alternating per card; Piper nathalie and rdh, or Microsoft nl-BE
-      Dena and Arnaud if edge-tts from PyPI is allowed); then full audio and an `.apkg` with the decided
-      layout (recognition card, listening card off), import.
+      frequency deck, 5838 notes, extracted from an Anki backup). Cleanup done 2026-12-02: 5081 words, 7 drops and the review approved.
+      Audio: Microsoft nl-BE Dena and Arnaud alternating (`audio.py`, edge-tts via uv; about 10k files, cached,
+      rerun continues). Next: when the audio is complete, `build.py` (genanki) makes `build/dutch.apkg`
+      (recognition card, listening card suspended); import it, set the deck options from REGIMEN.md.
       Later: review the regimen after 2 to 3 weeks of use; sentence-mining design once the Core part is through
       (about 2 months). VRT MAX is blocked outside Belgium (needs confirmed nationality or residence).
