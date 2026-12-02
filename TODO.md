@@ -71,11 +71,6 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
-- [ ] Backup layout, decided 2026-11-30: one restic repo on the T7 for Windows and Linux, no second SSD, no cloud.
-      The data that exists only on the T7 (Movies, Family, Phone backups, Japanese, Documents and the rest, about
-      300 GB) moves to its Windows locations (see the Windows item), so the T7 ends up holding only the repo. Order:
-      move on Windows, verify on Linux against `~/t7-backup-2026-11-09`, set up restic, first backup plus a test
-      restore, then wipe the old files on the T7 and delete `~/t7-backup-*` and `~/t7-cleanup`.
 - [ ] Maybe much later: an offsite (cloud) restic copy. Not wanted for now (2026-11-30).
 - [ ] Delete the full T7 copy `~/t7-backup-2026-11-09` (368 GB) and `~/t7-cleanup` once nothing is missing
       on the reorganized drive, and only after the moved T7 data is on Windows and in a verified restic backup (see
@@ -99,6 +94,11 @@ Personal open tasks. Work tasks live in the work repo.
         `anki`, `hlam` (a dump of the old D: drive with bookmarks and unsaved notes).
       - Left out: the guitar and sound design courses (20 GB), the Addictive Drums 2 installer
         (16 GB, unless it cannot be downloaded again), game installs, `OS-isos`, `programs`.
+      Layout (decided 2026-11-30): one restic repo on the T7 for Windows and Linux, no second SSD, no cloud.
+      The data that exists only on the T7 (Movies, Family, Phone backups, Japanese, Documents and the rest, about
+      300 GB) moves to its Windows locations (see the Windows item), so the T7 ends up holding only the repo. Order:
+      move on Windows, verify on Linux against `~/t7-backup-2026-11-09`, set up restic, first backup plus a test
+      restore, then wipe the old files on the T7 and delete `~/t7-backup-*` and `~/t7-cleanup`.
 - [ ] Decide whether to switch opencode to Pi.
 - [ ] Try `pass` (the standard Unix password manager, gpg-encrypted files in a git repo) instead of Proton Pass
       (from the old Trello board).
