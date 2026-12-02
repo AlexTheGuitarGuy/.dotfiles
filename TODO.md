@@ -169,7 +169,6 @@ Old Samsung phone:
       - English: 458 words and phrases (2020-10 to 2026-11), exported 2026-12-02 from Livio's English
         Dictionary - Offline as `~/Downloads/Telegram Desktop/dict_en_US.bookmarks` (gzip; after two header lines
         JSON, `bookmarks` holds `en_US|<word>|<unix time>`). Next: decide the card structure, then build the deck.
-      - Romanian: no words bookmarked yet (DEX, `com.dex`); later.
       - Dutch: start from a ready-made frequency deck and improve it so it is easier to learn: word audio, an
         example sentence, sentence audio and the like. The card structure gets designed after the bookmark decks.
       Old Anki data lives in `C:\my_files\anki` on Windows.
