@@ -47,8 +47,8 @@ Personal open tasks. Work tasks live in the work repo.
       and suggestions (open source, each change can be reverted, removed apps come back from the Store); skip
       Chris Titus WinUtil's tweaks (some weaken update or encryption protections). PowerToys modules to start
       with: Command Palette (launcher), FancyZones (window layouts), Keyboard Manager, Text Extractor, Peek,
-      PowerRename, Always On Top; the rest off. Unknown: whether a real tiling WM (GlazeWM, komorebi) is wanted
-      instead of FancyZones, to match Hyprland.
+      PowerRename, Always On Top; the rest off. FancyZones, not a tiling WM (decided 2026-12-02: games and
+      Ableton want free or fullscreen windows; tiling stays on Linux).
 - [ ] Earphones (Nothing Ear (a)) do not connect on Windows again (2026-11-26), although the pairing still
       shows. Likely they were paired again on Linux after the 2026-11-12 key sync, so Windows holds an old key.
       Try: case in and out, then Connect in Settings, Bluetooth. If that fails, pair on Windows only, boot Linux,
