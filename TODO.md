@@ -177,8 +177,9 @@ Old Samsung phone:
 - [ ] Dutch: regimen and deck. Directions (routine, Anki settings, content, card layout) in
       `~/projects/anki/dutch/REGIMEN.md`, deck cleanup plan in `PLAN.md`; source `source/old-deck.json` (the old
       frequency deck, 5838 notes, extracted from an Anki backup). Cleanup running 2026-12-02 (merge duplicates,
-      content pass, order Core, General, then frequency). Next: approve `build/dropped.md`, skim `build/review.md`,
-      pick the voice from `samples/` (nl_BE nathalie or rdh); then full audio and an `.apkg` with the decided
+      content pass, order Core, General, then frequency). Cleanup done 2026-12-02: 5081 words, 7 drops approved, review
+      approved. Next: pick the voice (both voices alternating per card; Piper nathalie and rdh, or Microsoft nl-BE
+      Dena and Arnaud if edge-tts from PyPI is allowed); then full audio and an `.apkg` with the decided
       layout (recognition card, listening card off), import.
       Later: review the regimen after 2 to 3 weeks of use; sentence-mining design once the Core part is through
       (about 2 months). VRT MAX is blocked outside Belgium (needs confirmed nationality or residence).
