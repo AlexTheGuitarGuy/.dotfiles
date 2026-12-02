@@ -205,6 +205,16 @@ Old Samsung phone:
         Dictionary of Dutch" (without media), or the shared deck on AnkiWeb.
       - Later: sentence-mining flows (cards from own content, scripts that add them automatically, OCR for
         screenshots and the like). Refine the design before building.
-      Open: what content the user enjoys (series, YouTube, games, music, podcasts); asked again later. Generic
+      - Old deck checked 2026-12-02 (extracted from the backup into the session scratchpad): 5838 notes in six
+        lists (Core 943, General 2004, Newspapers 1129, Fiction 1084, Web 523, Spoken 155), 5088 distinct words
+        (723 in more than one list). Fields: rank, word, part of speech with de/het, definition, Dutch example,
+        English translation, frequency, audio refs (the audio files were deleted with the unused media; they get
+        regenerated with a Flemish voice). Few real defects: duplicates across lists, 34 sentences over 25
+        words, some thin definitions ("volwaardig" = "full").
+      - Interests for content (2026-12-02): news (long-form podcast preferred), IT (likes Awesome; lighter is
+        fine), music (midwest emo, hardcore, DnB, jungle), documentaries (history, politics, personalities).
+        Starter list: Karrewiet (Ketnet, daily kids news, A2), Het Kwartier (VRT NWS, daily 15 min, three
+        stories), Onder ons: politiek (VRT NWS), Het verhaal van Vlaanderen (VRT MAX, 10 x 50 min history),
+        Amenra and De Doorn (Flemish lyrics, heavy). No Dutch-language IT channel found yet. Generic
       starting settings (research 2026-12-02): FSRS on, desired retention 0.85 to 0.90, Optimize after about a
       thousand reviews, 10 to 15 new cards a day, maximum reviews high, one learning step of 10 to 30 minutes.
