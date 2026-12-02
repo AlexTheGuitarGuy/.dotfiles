@@ -176,7 +176,7 @@ Old Samsung phone:
       `~/projects/anki/dutch/REGIMEN.md`, deck cleanup plan in `PLAN.md`; source `source/old-deck.json` (the old
       frequency deck, 5838 notes, extracted from an Anki backup). Cleanup done 2026-12-02: 5081 words, 7 drops and the review approved.
       Audio: Microsoft nl-BE Dena and Arnaud alternating (`audio.py`, edge-tts via uv; about 10k files, cached,
-      rerun continues). Next: when the audio is complete, `build.py` (genanki) makes `build/dutch.apkg`
-      (recognition card, listening card suspended); import it, set the deck options from REGIMEN.md.
+      rerun continues). Built 2026-12-03: `build/dutch.apkg` (5081 notes, 10158 audio files, 144 MB;
+      recognition cards active, listening cards suspended). Next: import it, set the deck options from REGIMEN.md.
       Later: review the regimen after 2 to 3 weeks of use; sentence-mining design once the Core part is through
       (about 2 months). VRT MAX is blocked outside Belgium (needs confirmed nationality or residence).
