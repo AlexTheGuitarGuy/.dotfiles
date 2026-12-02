@@ -189,9 +189,12 @@ Old Samsung phone:
 - [ ] Dutch learning regimen, after the English deck. Decided 2026-12-02:
       - Level A1 to A2: knew the first ~2000 words of the old frequency deck, but cannot follow or speak on the
         fly. Goal: understand and communicate ok-ish, no deadline. Often in Belgium (several months a year, Dutch
-        speakers around then; none at home now), so Flemish listening matters.
-      - Time: Monday to Friday, 30 minutes realistic, 60 when possible. Weekends off: use Anki's Easy Days so
-        reviews do not pile up on Monday.
+        speakers around then; none at home now).
+      - Time: Anki in spare moments on the phone (AnkiDroid instead of scrolling), as much as fits; plus 30
+        minutes of everything else (content, mining), Monday to Friday. Weekends off for the 30 minutes; Anki's
+        Easy Days can lighten weekends if reviews pile up.
+      - Flemish focus (stays in Gent, rarely in the Netherlands): deck audio with an `nl-BE` voice, Flemish
+        content (VRT MAX, Karrewiet, Flemish podcasts). Writing and grammar are standard Dutch.
       - Method: input-based (understanding content just above the level) as the centre, Anki as support
         (15 to 20 minutes), grammar only as reference, speaking practice in Belgium.
       - Deck: start from the old ready-made frequency deck, comb it and delete unsalvageable cards, improve the
