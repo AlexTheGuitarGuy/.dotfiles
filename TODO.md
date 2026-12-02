@@ -10,7 +10,7 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Compare the old Drive Ludusavi backup, now only on the T7
       (`/run/media/alex/T7/google-drive-2026-12-01/ludusavi-backup`, 8124 files, verified against Drive before it was
       deleted there on 2026-12-01), with `C:\my_files\games\ludusavi-backup`; keep anything only the old one has.
-      The Google Drive cleanup is otherwise done (2026-12-01): top-level files, `Shit`, 24 Google Docs (as Office
+      The Google Drive cleanup is otherwise done (2026-12-01, account at 4.26 of 15 GiB on 2026-12-02): top-level files, `Shit`, 24 Google Docs (as Office
       files in `google-docs-archive/`, for the user to sort) and this backup are on the T7 and deleted on Drive. Stays
       on Drive on purpose: 8 Google Docs, `RetroArch sync`, the trip media in the other person's shared folders (never
       touch), the WhatsApp/Viber backups (about 1.2 GiB). Move `google-drive-2026-12-01/` along with the other T7 data.
@@ -58,11 +58,11 @@ Personal open tasks. Work tasks live in the work repo.
       - Firmware entries: `0000 temp` points at the missing `\EFI\PowerMonkey\bootx64.efi` (the user switched it
         off: with it on, boot fell into Dell's preboot diagnostics, "No bootable devices found",
         `/boot/EFI/Dell/logs/diags_current.xml`); `0001 Ubuntu` is the old Kubuntu shim. Both can be deleted.
-- [ ] Test S3 sleep (`mem_sleep_default=deep`, hosts/dell-g5, 2026-12-01; s2idle left the closed laptop warm and
-      drained in a backpack overnight). First test 2026-12-01 passed: `[deep]` active, the
-      journal shows S3 entry and wake, display, Wi-Fi and Bluetooth fine, undervolt back after wake (`f5c00000`). Still open:
-      external monitor after wake, and 30 min suspended on battery, battery % before and after (S3 should lose about 1%). If wake breaks,
-      remove the kernel param. Optional later: suspend-then-hibernate, which needs disk swap (only zram today).
+- [ ] S3 sleep (`mem_sleep_default=deep`, hosts/dell-g5, since 2026-12-01; s2idle left the closed laptop warm and
+      drained in a backpack overnight): works. Wake, display, Wi-Fi, Bluetooth and the undervolt are fine; overnight
+      2026-12-01 to 12-02 it slept 14 h and lost at most 8% (100 to 92%). Still open: check an external monitor after
+      wake; if it breaks, remove the kernel param. Optional later: suspend-then-hibernate (needs disk swap, only zram
+      today).
 - [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): applies at boot and after
       S3 wake (checked 2026-12-01, OC mailbox read shows `f5c00000`). Watch a few days for freezes or MCE errors
       (`journalctl -k | grep -i mce`). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
