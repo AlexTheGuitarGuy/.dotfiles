@@ -155,16 +155,6 @@ Pixel 8 Pro:
 
 - [ ] Delete unneeded photos and videos. Check first which ones only exist on the phone (Google Photos backup on
       or off) so nothing is lost.
-- [ ] Bottom search bar on the home screen should search with DuckDuckGo in IronFox; today it only works with a
-      Chromium browser. The Pixel Launcher bar is tied to the Google app, so the likely fixes are a search widget
-      from IronFox or DuckDuckGo in its place, or another launcher. Unknown: which bar exactly (Pixel Launcher or a
-      widget). Research 2026-12-02: in the EU, Pixel Launcher can switch the bar's provider (Google, DuckDuckGo,
-      Ecosia; Settings, Home settings, or long-press the bar), and Android 17 is adding more providers (Firefox
-      among them). Checked 2026-12-02: no provider option in Home settings; the bar is the fixed Pixel Launcher bar
-      (on every home screen page, cannot be removed) and offers only Chromium as its browser, not IronFox. So the
-      fix is another launcher: Lawnchair (open source, looks like Pixel Launcher, its dock bar can be hidden or set
-      to DuckDuckGo, opening in the default browser, IronFox). Caveat: with a third-party launcher, gesture
-      navigation's recents screen stays Pixel's, with rougher animations.
 
 Old Samsung phone:
 
