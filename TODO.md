@@ -51,8 +51,14 @@ Personal open tasks. Work tasks live in the work repo.
         HelloWorld from the same toolchain runs fine, so the cause is in PowerMonkey (before the banner it only
         runs `DetectCpu`, which reads BCLK through the mailbox, and the TSC setup). The test entries are deleted.
       - Next: a trace build (`ENABLE_MINILOG_TRACING` in `CONFIGURATION.h`) and a photo of where it stops; maybe
-        try an older EDK2 or GCC. Once it runs: first in the firmware BootOrder before systemd-boot, then drop
-        `services.undervolt`.
+        try an older EDK2 or GCC. Upstream issue #25: the trace build fails on GCC (`memset` undeclared in
+        `MiniLog.c`, unused `nprinted`); add `#include <string.h>` and drop `nprinted`. Upstream issue #13 is the
+        same symptom (freeze before anything runs, in `DetectPackages`, i9-11950H), unanswered. Others started
+        it from the UEFI shell (`shellx64.efi`) rather than a boot entry; worth one try.
+      - Limit (upstream issues #18, #22): PowerMonkey runs only at boot, so the offset is gone after every S3 wake.
+        Linux keeps `services.undervolt` for the resume reapply either way; Windows would need its own reapply on
+        wake (or hibernate instead of sleep). So PowerMonkey covers cold boots only, not "OS-independent" fully.
+        Once it runs: first in the firmware BootOrder before systemd-boot.
       - The friend's modified build may hold a fix or the old offsets: search the old Kubuntu 970 EVO (the user
         will connect it; mount read-only, root and ESP) and the Windows disk. Not in `~` or `~/t7-backup-*`.
       - Firmware entries: `0000 temp` points at the missing `\EFI\PowerMonkey\bootx64.efi` (the user switched it
@@ -65,7 +71,8 @@ Personal open tasks. Work tasks live in the work repo.
       today).
 - [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): applies at boot and after
       S3 wake (checked 2026-12-01, OC mailbox read shows `f5c00000`). Watch a few days for freezes or MCE errors
-      (`journalctl -k | grep -i mce`). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
+      (`journalctl -k | grep -i mce`). 2026-12-02: no MCE since 2026-11-30, several S3 wakes, all
+      reapplied (the kernel's "Write to unrecognized MSR 0x150" line is only a notice). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
       (60 s stress-ng on 6 threads, results in `results.tsv` next to it). Baseline 2026-11-30 on AC: stock
       84/89 °C, -80 mV 74/77 °C avg/peak, same 3999 MHz, throughput within noise.
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
