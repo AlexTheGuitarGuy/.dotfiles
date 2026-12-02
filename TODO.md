@@ -186,9 +186,20 @@ Old Samsung phone:
       types (Goethe Vocab List, Audio Lang, A Frequency Dictionary of Dutch v2, Basic (and reversed card)-75aea).
       Synced through AnkiWeb with AnkiDroid and Anki on Windows: sync from Linux first; if Anki asks for a full
       sync, choose upload on Linux, then download on Windows and AnkiDroid, or the old decks come back.
-- [ ] Dutch learning regimen, after the English deck. Start the Dutch deck from scratch (the old frequency deck
-      can be found again as a source; it only had added Google Translate word audio). Questions to discuss:
-      is Anki the best tool for vocabulary, and is such an app needed at all; what a card should look like and
-      contain (maybe not single words); how to learn as naturally as possible. Generic starting settings
-      (research 2026-12-02): FSRS on, desired retention 0.85 to 0.90, Optimize after about a thousand reviews,
-      10 to 15 new cards a day every day, maximum reviews high, one learning step of 10 to 30 minutes.
+- [ ] Dutch learning regimen, after the English deck. Decided 2026-12-02:
+      - Level A1 to A2: knew the first ~2000 words of the old frequency deck, but cannot follow or speak on the
+        fly. Goal: understand and communicate ok-ish, no deadline. Often in Belgium (several months a year, Dutch
+        speakers around then; none at home now), so Flemish listening matters.
+      - Time: Monday to Friday, 30 minutes realistic, 60 when possible. Weekends off: use Anki's Easy Days so
+        reviews do not pile up on Monday.
+      - Method: input-based (understanding content just above the level) as the centre, Anki as support
+        (15 to 20 minutes), grammar only as reference, speaking practice in Belgium.
+      - Deck: start from the old ready-made frequency deck, comb it and delete unsalvageable cards, improve the
+        rest (nouns with de/het, word audio, example sentence with audio, irregular verb forms). Source: Anki's
+        backup `~/.local/share/Anki2/User 1/backups/backup-2026-12-02-21.33.56.colpkg` still holds "A Frequency
+        Dictionary of Dutch" (without media), or the shared deck on AnkiWeb.
+      - Later: sentence-mining flows (cards from own content, scripts that add them automatically, OCR for
+        screenshots and the like). Refine the design before building.
+      Open: what content the user enjoys (series, YouTube, games, music, podcasts); asked again later. Generic
+      starting settings (research 2026-12-02): FSRS on, desired retention 0.85 to 0.90, Optimize after about a
+      thousand reviews, 10 to 15 new cards a day, maximum reviews high, one learning step of 10 to 30 minutes.
