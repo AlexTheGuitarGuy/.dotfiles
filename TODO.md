@@ -190,9 +190,11 @@ Old Samsung phone:
       - Level A1 to A2: knew the first ~2000 words of the old frequency deck, but cannot follow or speak on the
         fly. Goal: understand and communicate ok-ish, no deadline. Often in Belgium (several months a year, Dutch
         speakers around then; none at home now).
-      - Time: Anki in spare moments on the phone (AnkiDroid instead of scrolling), as much as fits; plus 30
-        minutes of everything else (content, mining), Monday to Friday. Weekends off for the 30 minutes; Anki's
-        Easy Days can lighten weekends if reviews pile up.
+      - Time: Anki in spare moments on the phone (AnkiDroid instead of scrolling), every day but lighter on
+        weekends; plus 30 minutes of everything else (content, mining), Monday to Friday.
+      - Limits by card count, not time: 15 new cards a day, maximum reviews 200 a day (high, so nothing piles
+        up), Easy Days Saturday and Sunday "Reduced" for fewer weekend reviews. Anki has no per-weekday new-card
+        limit: on weekends optionally set "Today only" to about 5 new cards.
       - Flemish focus (stays in Gent, rarely in the Netherlands): deck audio with an `nl-BE` voice, Flemish
         content (VRT MAX, Karrewiet, Flemish podcasts). Writing and grammar are standard Dutch.
       - Method: input-based (understanding content just above the level) as the centre, Anki as support
