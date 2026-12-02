@@ -82,7 +82,7 @@ Personal open tasks. Work tasks live in the work repo.
         will connect it; mount read-only, root and ESP) and the Windows disk. Not in `~` or `~/t7-backup-*`.
       - The old firmware entries `0000 temp` (missing PowerMonkey file; with it on, boot fell into Dell's preboot
         diagnostics) and `0001 Ubuntu` (old Kubuntu shim) were deleted 2026-12-02. Left: `0002` Windows Boot
-        Manager (inactive), `0003` Nix fallback, `0004` systemd-boot. `/boot/EFI/ubuntu` may still be on the ESP.
+        Manager (inactive), `0003` Nix fallback, `0004` systemd-boot. No `ubuntu` folder left on the ESP.
 - [ ] S3 sleep (`mem_sleep_default=deep`, hosts/dell-g5, since 2026-12-01; s2idle left the closed laptop warm and
       drained in a backpack overnight): works. Wake, display, Wi-Fi, Bluetooth and the undervolt are fine; overnight
       2026-12-01 to 12-02 it slept 14 h and lost at most 8% (100 to 92%). Still open: check an external monitor after
