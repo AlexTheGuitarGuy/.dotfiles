@@ -155,12 +155,6 @@ Pixel 8 Pro:
 
 - [ ] Delete unneeded photos and videos. Check first which ones only exist on the phone (Google Photos backup on
       or off) so nothing is lost.
-- [ ] Show Apple emoji system-wide. Stock Android without root cannot swap the system emoji font; the usual way is
-      root (Magisk) plus an emoji font module. Unknown: whether the phone is rooted, and whether a no-root option
-      (a launcher or keyboard that renders its own emoji) is enough. Research 2026-12-02: without root only an
-      emoji keyboard (e.g. Green Apple Keyboard) is possible, and it changes only the keyboard's picker, not how
-      apps show emoji; ZFont does not work on Pixels without root. System-wide needs Magisk, which unlocks the
-      bootloader and can break Play Integrity (banking and payment apps). Decide whether that is worth it.
 - [ ] Bottom search bar on the home screen should search with DuckDuckGo in IronFox; today it only works with a
       Chromium browser. The Pixel Launcher bar is tied to the Google app, so the likely fixes are a search widget
       from IronFox or DuckDuckGo in its place, or another launcher. Unknown: which bar exactly (Pixel Launcher or a
