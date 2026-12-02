@@ -174,11 +174,18 @@ Old Samsung phone:
       - Sources and script in `~/projects/anki/`; the deck goes into Anki by `.apkg` import (or AnkiConnect),
         never by editing `collection.anki2`. Note GUIDs come from the word, so a re-run after a new bookmark
         export adds new words and updates old ones while keeping the review history.
-      Next: pick the definition, example and audio sources, write the script, build and import.
+      Sources (tested 2026-12-02 on 30 sample words): Wiktionary through kaikki.org per-word JSONL
+      (`https://kaikki.org/dictionary/English/meaning/<w[0]>/<w[:2]>/<w>.jsonl`, needs a non-Python User-Agent)
+      found 30/30, IPA 24/30, a human word recording 27/30, a short example 16/30. Its first sense is often the
+      wrong or literal one (red herring, bender, besotted), so the meaning the word was looked up for gets picked
+      per word, with a short definition and a natural example sentence written where Wiktionary has none.
+      Audio: Wiktionary recordings for the word, TTS for sentences and missing words (edge-tts neural voices, or
+      Piper offline). Next: the script, then a review of the picked senses, build and import.
 - [ ] Old decks deleted 2026-12-02 (German Goethe A1/A2, A Frequency Dictionary of Dutch; collection now empty).
       Left to do in Anki: Tools, Check Media, Delete Unused (744 MB, 22k files), and delete the four unused note
       types (Goethe Vocab List, Audio Lang, A Frequency Dictionary of Dutch v2, Basic (and reversed card)-75aea).
-      If AnkiWeb sync is used, the next sync must upload, not download, or the decks come back.
+      Synced through AnkiWeb with AnkiDroid and Anki on Windows: sync from Linux first; if Anki asks for a full
+      sync, choose upload on Linux, then download on Windows and AnkiDroid, or the old decks come back.
 - [ ] Dutch learning regimen, after the English deck. Start the Dutch deck from scratch (the old frequency deck
       can be found again as a source; it only had added Google Translate word audio). Questions to discuss:
       is Anki the best tool for vocabulary, and is such an app needed at all; what a card should look like and
