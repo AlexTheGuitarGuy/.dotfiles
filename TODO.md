@@ -165,17 +165,7 @@ Old Samsung phone:
 
 ## Anki
 
-- [ ] Anki sync: both decks were imported on Linux 2026-12-03 (English 457 notes in "English::Rare words", Dutch
-      5081 notes, listening cards suspended, presets "Dutch" 15 new and "English" 10 new, 200 reviews, one 15 min
-      step, FSRS on, retention 0.9, Easy Days Sat/Sun reduced). The old decks, unused media and note types were
-      removed before. Next sync from Linux asks for a full sync: choose upload there (about 170 MB of media), then
-      download on Windows and AnkiDroid.
-- [ ] Dutch: regimen and deck. Directions (routine, Anki settings, content, card layout) in
-      `~/projects/anki/REGIMEN.md` (private repo `AlexTheGuitarGuy/anki`, `CLAUDE.md` there has the context), deck
-      cleanup plan in `dutch/PLAN.md`; source `dutch/source/old-deck.json` (the old
-      frequency deck, 5838 notes, extracted from an Anki backup). Cleanup done 2026-12-02: 5081 words, 7 drops and the review approved.
-      Audio: Microsoft nl-BE Dena and Arnaud alternating (`audio.py`, edge-tts via uv; about 10k files, cached,
-      rerun continues). Built 2026-12-03: `build/dutch.apkg` (5081 notes, 10158 audio files, 144 MB;
-      recognition cards active, listening cards suspended). Imported 2026-12-03 (see the sync item).
-      Later: review the regimen after 2 to 3 weeks of use; sentence-mining design once the Core part is through
-      (about 2 months). VRT MAX is blocked outside Belgium (needs confirmed nationality or residence).
+- [ ] Sync after the limit change of 2026-12-03 (reviews unlimited): sync on Linux once more, then download on
+      AnkiDroid and Windows. Everything else about the decks and the regimen lives in `~/projects/anki`
+      (`REGIMEN.md`, and `CLAUDE.md` under "Open later": regimen review around 2026-12-20, sentence mining after
+      the Core part, Romanian when there are bookmarks).
