@@ -26,9 +26,27 @@ Personal open tasks. Work tasks live in the work repo.
       lives only in the local collection file the sync writes. Every game
       has artwork now (Steam store pages, or hand-made files in `C:\my_files\games\tools\art\<shortcut name>\`); check
       that it looks right in Big Picture.
+- [ ] Try ThrottleStop as the Windows undervolt (-80 mV core and cache, like Linux), as the alternative to
+      PowerMonkey (see the Linux PowerMonkey item; PowerMonkey stays until this is proven). Known from forum
+      reports (2026-12-02 research), to check here:
+      - VBS / Core Isolation Memory Integrity blocks the voltage register: turn it off, then delete
+        `ThrottleStop.INI` once and reboot (it gets corrupted when started with VBS on). Some also had to turn off
+        the Virtual Machine Platform feature, which WSL2 and Docker Desktop need. Major Windows updates may turn
+        VBS back on, so recheck after each.
+      - Start at logon through Task Scheduler (highest privileges), plus a trigger on wake, and untick "stop if
+        the computer switches to battery". Check the offset after a sleep and wake cycle (ThrottleStop FIVR
+        window or HWiNFO).
+      - Defender: one report of a block (likely a company ASR policy); check it is not flagged.
+      Done when: the offset holds across boots and wakes, on AC and battery, for a few days. Then PowerMonkey can
+      be dropped (Linux already covers boot and wake with `services.undervolt`).
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
-      suggestions, telemetry where it can be turned off). Unknown: which PowerToys modules are wanted and which
-      debloat tool, if any (decide when starting).
+      suggestions, telemetry where it can be turned off). Proposal (2026-12-02): restore point first; O&O
+      ShutUp10++ for privacy and telemetry (only toggles, easy to undo); Win11Debloat for preinstalled apps, ads
+      and suggestions (open source, each change can be reverted, removed apps come back from the Store); skip
+      Chris Titus WinUtil's tweaks (some weaken update or encryption protections). PowerToys modules to start
+      with: Command Palette (launcher), FancyZones (window layouts), Keyboard Manager, Text Extractor, Peek,
+      PowerRename, Always On Top; the rest off. Unknown: whether a real tiling WM (GlazeWM, komorebi) is wanted
+      instead of FancyZones, to match Hyprland.
 - [ ] Earphones (Nothing Ear (a)) do not connect on Windows again (2026-11-26), although the pairing still
       shows. Likely they were paired again on Linux after the 2026-11-12 key sync, so Windows holds an old key.
       Try: case in and out, then Connect in Settings, Bluetooth. If that fails, pair on Windows only, boot Linux,
@@ -41,7 +59,8 @@ Personal open tasks. Work tasks live in the work repo.
 - [ ] Move every account that supports it to passkeys (stored in Proton Pass). Start with
       the important ones (mail, GitHub, Google, bank), keep the password plus 2FA where passkeys are not offered.
 - [ ] PowerMonkey (https://github.com/psyq321/PowerMonkey, UEFI undervolt that runs before any OS) so the undervolt
-      works for Windows and Linux alike. State 2026-11-30:
+      works for Windows and Linux alike. On hold (2026-12-02) until the Windows ThrottleStop item is decided: if
+      ThrottleStop holds on Windows and `services.undervolt` keeps working on Linux, drop this item. State 2026-11-30:
       - Undervolting works on BIOS 1.27.0 without any unlock: overclock lock off (MSR 0x194 bit 20 = 0), a write
         through the OC mailbox (MSR 0x150) reads back. Linux already runs -80 mV through `services.undervolt`.
       - Build: `~/projects/powermonkey/build/PowerMonkey-80mV.efi` (upstream clone, `CONFIGURATION.c` cut down to
@@ -136,11 +155,17 @@ Pixel 8 Pro:
       or off) so nothing is lost.
 - [ ] Show Apple emoji system-wide. Stock Android without root cannot swap the system emoji font; the usual way is
       root (Magisk) plus an emoji font module. Unknown: whether the phone is rooted, and whether a no-root option
-      (a launcher or keyboard that renders its own emoji) is enough.
+      (a launcher or keyboard that renders its own emoji) is enough. Research 2026-12-02: without root only an
+      emoji keyboard (e.g. Green Apple Keyboard) is possible, and it changes only the keyboard's picker, not how
+      apps show emoji; ZFont does not work on Pixels without root. System-wide needs Magisk, which unlocks the
+      bootloader and can break Play Integrity (banking and payment apps). Decide whether that is worth it.
 - [ ] Bottom search bar on the home screen should search with DuckDuckGo in IronFox; today it only works with a
       Chromium browser. The Pixel Launcher bar is tied to the Google app, so the likely fixes are a search widget
       from IronFox or DuckDuckGo in its place, or another launcher. Unknown: which bar exactly (Pixel Launcher or a
-      widget).
+      widget). Research 2026-12-02: in the EU, Pixel Launcher can switch the bar's provider (Google, DuckDuckGo,
+      Ecosia; Settings, Home settings, or long-press the bar), and Android 17 is adding more providers (Firefox
+      among them). Check that setting first; otherwise an IronFox or DuckDuckGo widget, or Lawnchair (an older
+      report says its DuckDuckGo bar only opens the web page).
 
 Old Samsung phone:
 
@@ -156,3 +181,9 @@ Old Samsung phone:
       - Romanian, from the words bookmarked in the dictionary app on the Pixel.
       Unknown: which dictionary apps they are and whether they can export their bookmarks (otherwise screenshots or
       a manual list). Old Anki data lives in `C:\my_files\anki` on Windows.
+      Starting strategy (research 2026-12-02, generic advice, nothing Dutch-specific found): FSRS on (Anki 23.10+),
+      desired retention 0.85 to 0.90, run Optimize once there are about a thousand reviews; 10 to 15 new cards a
+      day, every day; maximum reviews per day high (a low cap only piles reviews up); one learning step of 10 to
+      30 minutes. Cards: the word inside an example sentence, with audio, rather than bare word pairs.
+      Recognition (Dutch to English) and production (English to Dutch) in separate decks with their own presets.
+      For Dutch, start from a frequency list (most common 1000 to 2000 words) and add own words on top.
