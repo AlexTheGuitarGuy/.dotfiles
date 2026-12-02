@@ -186,7 +186,8 @@ Old Samsung phone:
       types (Goethe Vocab List, Audio Lang, A Frequency Dictionary of Dutch v2, Basic (and reversed card)-75aea).
       Synced through AnkiWeb with AnkiDroid and Anki on Windows: sync from Linux first; if Anki asks for a full
       sync, choose upload on Linux, then download on Windows and AnkiDroid, or the old decks come back.
-- [ ] Dutch learning regimen, after the English deck. Decided 2026-12-02:
+- [ ] Dutch learning regimen. The full directions (routine, Anki settings, content list) live in
+      `~/projects/anki/dutch/REGIMEN.md`; deck cleanup plan in `PLAN.md` next to it. Decided 2026-12-02:
       - Level A1 to A2: knew the first ~2000 words of the old frequency deck, but cannot follow or speak on the
         fly. Goal: understand and communicate ok-ish, no deadline. Often in Belgium (several months a year, Dutch
         speakers around then; none at home now).
