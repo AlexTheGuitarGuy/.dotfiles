@@ -41,6 +41,8 @@ Personal open tasks. Work tasks live in the work repo.
       stop working because of it, note which and decide then.
       Done when: the offset holds across boots and wakes, on AC and battery, for a few days. Then PowerMonkey can
       be dropped (Linux already covers boot and wake with `services.undervolt`).
+- [ ] Check what is in `C:\my_files\anki` (old Anki data or exports; the old decks were deleted 2026-12-02 and are
+      not needed) and most likely delete it; then drop `anki` from the restic Windows paths.
 - [ ] Set Windows up for a power user: configure PowerToys and remove the bloat (preinstalled apps, ads and
       suggestions, telemetry where it can be turned off). Proposal (2026-12-02): restore point first; O&O
       ShutUp10++ for privacy and telemetry (only toggles, easy to undo); Win11Debloat for preinstalled apps, ads
@@ -163,18 +165,23 @@ Old Samsung phone:
 
 ## Anki
 
-- [ ] Create Anki decks with AI help: first ask for the best strategy, card format and review flow for learning
-      foreign languages (focus on Dutch), then build the decks:
-      Order (decided 2026-12-02): the English bookmark deck first, then Dutch.
-      - English: 458 words and phrases (2020-10 to 2026-11), exported 2026-12-02 from Livio's English
-        Dictionary - Offline as `~/Downloads/Telegram Desktop/dict_en_US.bookmarks` (gzip; after two header lines
-        JSON, `bookmarks` holds `en_US|<word>|<unix time>`). Next: decide the card structure, then build the deck.
-      - Dutch: start from a ready-made frequency deck and improve it so it is easier to learn: word audio, an
-        example sentence, sentence audio and the like. The card structure gets designed after the bookmark decks.
-      Old Anki data lives in `C:\my_files\anki` on Windows.
-      Starting strategy (research 2026-12-02, generic advice, nothing Dutch-specific found): FSRS on (Anki 23.10+),
-      desired retention 0.85 to 0.90, run Optimize once there are about a thousand reviews; 10 to 15 new cards a
-      day, every day; maximum reviews per day high (a low cap only piles reviews up); one learning step of 10 to
-      30 minutes. Cards: the word inside an example sentence, with audio, rather than bare word pairs.
-      Recognition (Dutch to English) and production (English to Dutch) in separate decks with their own presets.
-      For Dutch, start from a frequency list (most common 1000 to 2000 words) and add own words on top.
+- [ ] English deck from the dictionary bookmarks: 458 words and phrases (2020-10 to 2026-11), exported 2026-12-02 from
+      Livio's English Dictionary - Offline as `~/Downloads/Telegram Desktop/dict_en_US.bookmarks` (gzip; after two
+      header lines JSON, `bookmarks` holds `en_US|<word>|<unix time>`). Decided 2026-12-02:
+      - Fields: word, IPA, word audio, part of speech, short definition in English only (fluent, these are rare
+        words), example sentence with audio. Recognition cards (word to meaning) only; plus an optional "Use"
+        field: filled in for a word, Anki adds a cloze card for it (conditional template).
+      - Sources and script in `~/projects/anki/`; the deck goes into Anki by `.apkg` import (or AnkiConnect),
+        never by editing `collection.anki2`. Note GUIDs come from the word, so a re-run after a new bookmark
+        export adds new words and updates old ones while keeping the review history.
+      Next: pick the definition, example and audio sources, write the script, build and import.
+- [ ] Old decks deleted 2026-12-02 (German Goethe A1/A2, A Frequency Dictionary of Dutch; collection now empty).
+      Left to do in Anki: Tools, Check Media, Delete Unused (744 MB, 22k files), and delete the four unused note
+      types (Goethe Vocab List, Audio Lang, A Frequency Dictionary of Dutch v2, Basic (and reversed card)-75aea).
+      If AnkiWeb sync is used, the next sync must upload, not download, or the decks come back.
+- [ ] Dutch learning regimen, after the English deck. Start the Dutch deck from scratch (the old frequency deck
+      can be found again as a source; it only had added Google Translate word audio). Questions to discuss:
+      is Anki the best tool for vocabulary, and is such an app needed at all; what a card should look like and
+      contain (maybe not single words); how to learn as naturally as possible. Generic starting settings
+      (research 2026-12-02): FSRS on, desired retention 0.85 to 0.90, Optimize after about a thousand reviews,
+      10 to 15 new cards a day every day, maximum reviews high, one learning step of 10 to 30 minutes.
