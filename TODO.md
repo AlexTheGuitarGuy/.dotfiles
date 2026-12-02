@@ -165,12 +165,11 @@ Old Samsung phone:
 
 - [ ] Create Anki decks with AI help: first ask for the best strategy, card format and review flow for learning
       foreign languages (focus on Dutch), then build the decks:
-      Order (decided 2026-12-02): the two bookmark decks first, then Dutch.
-      - Romanian, from the favorites in DEX (`com.dex`, "DEX pentru Android"), under 50 words. Export unknown;
-        with so few words a screenshot or a typed list is fine.
-      - English, from the bookmarks in the "English" dictionary app, about 400 words. Likely Livio's English
-        Dictionary - Offline (`livio.pack.lang.en_US`), which can back up its bookmarks to storage; confirm the
-        app, then try that backup (or a share/export) so the list need not be typed.
+      Order (decided 2026-12-02): the English bookmark deck first, then Dutch.
+      - English: 458 words and phrases (2020-10 to 2026-11), exported 2026-12-02 from Livio's English
+        Dictionary - Offline as `~/Downloads/Telegram Desktop/dict_en_US.bookmarks` (gzip; after two header lines
+        JSON, `bookmarks` holds `en_US|<word>|<unix time>`). Next: decide the card structure, then build the deck.
+      - Romanian: no words bookmarked yet (DEX, `com.dex`); later.
       - Dutch: start from a ready-made frequency deck and improve it so it is easier to learn: word audio, an
         example sentence, sentence audio and the like. The card structure gets designed after the bookmark decks.
       Old Anki data lives in `C:\my_files\anki` on Windows.
