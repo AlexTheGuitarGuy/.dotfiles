@@ -141,6 +141,12 @@ Personal open tasks. Work tasks live in the work repo.
       option, or Dell ships a BIOS newer than 1.27.0. Checked 2026-11-20 with `fwupdmgr get-updates` (LVFS,
       Dell publishes there): none; the newest Dell advisories name 1.26.0 (2023), so the model looks done.
       Do not clear BD PROCHOT with `wrmsr`.
+- [ ] Fix the main-guard in the gitnexus skills' `scripts/evidence-provenance.mjs` (both
+      `modules/home-manager/claude/skills/gitnexus-plan` and `gitnexus-work`, near the last line). It compares
+      `path.resolve(process.argv[1])` with the real module path; home-manager serves the skills through a
+      `/nix/store` symlink, so the CLI exits 0 and prints nothing. Fix: compare `fs.realpathSync(process.argv[1])`.
+      Workaround until then: run it as `node "$(readlink -f <skill>/scripts/evidence-provenance.mjs)" ...`. Found
+      2026-12-03. Unknown: whether the skills are vendored from upstream gitnexus (then fix upstream too).
 
 ## Phone
 
