@@ -89,12 +89,6 @@ Personal open tasks. Work tasks live in the work repo.
       - The old firmware entries `0000 temp` (missing PowerMonkey file; with it on, boot fell into Dell's preboot
         diagnostics) and `0001 Ubuntu` (old Kubuntu shim) were deleted 2026-12-02. Left: `0002` Windows Boot
         Manager (inactive), `0003` Nix fallback, `0004` systemd-boot. No `ubuntu` folder left on the ESP.
-- [ ] Undervolt on Linux (`services.undervolt`, -80 mV core and cache, hosts/dell-g5): applies at boot and after
-      S3 wake (checked 2026-12-01, OC mailbox read shows `f5c00000`). Watch a few days for freezes or MCE errors
-      (`journalctl -k | grep -i mce`). 2026-12-02: no MCE since 2026-11-30, several S3 wakes, all
-      reapplied (the kernel's "Write to unrecognized MSR 0x150" line is only a notice). Later: try -100 mV with `~/projects/powermonkey/uv-bench.sh <label>`
-      (60 s stress-ng on 6 threads, results in `results.tsv` next to it). Baseline 2026-11-30 on AC: stock
-      84/89 °C, -80 mV 74/77 °C avg/peak, same 3999 MHz, throughput within noise.
 - [ ] Move everything possible to Proton, mainly mail: Proton Mail as the main address, then change the email on
       every account tied to the old Gmail address (Proton Pass lists them), forward the old address meanwhile.
       Unknown: which Proton plan, and whether a custom domain is wanted.
